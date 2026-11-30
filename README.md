@@ -114,6 +114,9 @@ app/catalog/api.py               search, dataset representations, catalogue regi
 
 ## Notebook 
 [![Launch notebook in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/naturalis/metadata-catalog-poc/HEAD?urlpath=lab/tree/digilab_tomato_demo_5.ipynb)
-- Software descriptions were written from the public GitHub READMEs; check them with the maintainers before showing externally.
-- Background: Beyvers et al. (2026), *Towards FAIR and federated data ecosystems for interdisciplinary research*,
+
+
+## Background / References 
+
+- Beyvers et al. (2026), *Towards FAIR and federated data ecosystems for interdisciplinary research*,
   PLoS Comput Biol 22(2): e1013806 — see *Standards & mappings → Federation*.
