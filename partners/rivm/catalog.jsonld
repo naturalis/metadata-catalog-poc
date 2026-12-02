@@ -1,0 +1,249 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "schema:unitCode": {
+      "@type": "@id"
+    },
+    "schema:codeRepository": {
+      "@type": "@id"
+    },
+    "dct:relation": {
+      "@type": "@id"
+    },
+    "schema:isBasedOn": {
+      "@type": "@id"
+    },
+    "dcat:resource": {
+      "@container": "@set"
+    },
+    "schema:propertyID": {
+      "@type": "@id"
+    },
+    "dcat:dataset": {
+      "@container": "@set"
+    },
+    "dcat:theme": {
+      "@type": "@id"
+    },
+    "dct:spatial": {
+      "@type": "@id"
+    },
+    "dct:license": {
+      "@type": "@id"
+    },
+    "dcat:landingPage": {
+      "@type": "@id"
+    },
+    "dcat:downloadURL": {
+      "@type": "@id"
+    },
+    "dcat:accessURL": {
+      "@type": "@id"
+    },
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "odrl:action": {
+      "@type": "@id"
+    },
+    "odrl:leftOperand": {
+      "@type": "@id"
+    },
+    "odrl:operator": {
+      "@type": "@id"
+    },
+    "dct:modified": {
+      "@type": "xsd:date"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:date"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:date"
+    },
+    "dct:issued": {
+      "@type": "xsd:date"
+    },
+    "dcat:endpointURL": {
+      "@type": "@id"
+    },
+    "dcat:service": {
+      "@container": "@set"
+    },
+    "dcat:mediaType": {
+      "@type": "@id"
+    },
+    "dcat:servesDataset": {
+      "@type": "@id"
+    },
+    "dcat:endpointDescription": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://partners.example/rivm/catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": "RIVM data catalogue (excerpt)",
+  "dct:description": "Two RIVM records from datacatalogus.rivm.nl, rewritten as DCAT-AP + ODRL. Metadata is real; the ODRL offers are this demo's reading of the published licence and access terms.",
+  "dct:publisher": {
+    "@id": "https://data.rivm.nl/meta/srv/resources/organizations/RIVM",
+    "@type": "foaf:Agent",
+    "foaf:name": "RIVM (Rijksinstituut voor Volksgezondheid en Milieu)"
+  },
+  "dcat:dataset": [
+    {
+      "@id": "https://doi.org/10.21945/D502A760-0F52-4655-B36F-B961246775AC",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "doi:10.21945/D502A760-0F52-4655-B36F-B961246775AC",
+      "dct:title": "Water voor terrestrische natuur",
+      "dct:description": "Map of Dutch nature areas by their dependence on groundwater and their options for water supply from the main water system, following the national priority order for water shortage (verdringingsreeks), including Natura 2000 status. Made for the Atlas Natuurlijk Kapitaal. Reliability class B; conforms to the Nationaal Georegister specifications.",
+      "dct:creator": {
+        "@type": "foaf:Agent",
+        "foaf:name": "Marijn Kuijper — Bodem- en Grondwatersystemen (Deltares)"
+      },
+      "dcat:keyword": [
+        "landbouw",
+        "grondwater",
+        "watervoorziening",
+        "beregening",
+        "ecosysteemdiensten",
+        "natuur"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/ENVI",
+        "http://publications.europa.eu/resource/authority/data-theme/AGRI"
+      ],
+      "dct:spatial": "http://publications.europa.eu/resource/authority/country/NLD",
+      "dct:issued": "2026-06-23",
+      "dct:modified": "2026-09-30",
+      "dct:language": "nl",
+      "dct:accessRights": "Voorwaardelijk (conditional)",
+      "dct:rights": "Deze kaart is bedoeld voor gebruik in de Atlas Natuurlijk Kapitaal. Betrouwbaarheid: B. Conform specificaties Nationaal Georegister.",
+      "dct:license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "dct:bibliographicCitation": "Marijn Kuijper - Bodem- en Grondwatersystemen, 2026, \"Water voor terrestrische natuur\", https://doi.org/10.21945/D502A760-0F52-4655-B36F-B961246775AC, RIVM, V1",
+      "dcat:landingPage": "https://datacatalogus.rivm.nl/dataset.xhtml?persistentId=doi:10.21945/D502A760-0F52-4655-B36F-B961246775AC",
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "DANK007_terrestrische_natuur (ZIP)",
+          "dct:license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "dcat:downloadURL": "https://data.rivm.nl/data/ank/DANK007_terrestrische_natuur.zip",
+          "dcat:mediaType": "https://www.iana.org/assignments/media-types/application/zip"
+        }
+      ],
+      "dct:relation": [
+        "https://data.rivm.nl/meta/srv/dut/catalog.search#/metadata/0fb6f77f-f474-4469-af49-2f84b3a80835"
+      ],
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/rivm/policy/water-terrestrische-natuur",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://data.rivm.nl/meta/srv/resources/organizations/RIVM"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use",
+            "odrl:constraint": [
+              {
+                "odrl:leftOperand": "odrl:purpose",
+                "odrl:operator": "odrl:isNoneOf",
+                "odrl:rightOperand": [
+                  "commercial"
+                ]
+              }
+            ],
+            "odrl:duty": [
+              {
+                "odrl:action": "odrl:attribute"
+              },
+              {
+                "odrl:action": "odrl:inform"
+              }
+            ]
+          }
+        ],
+        "odrl:prohibition": [
+          {
+            "odrl:action": "odrl:modify"
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://data.rivm.nl/meta/srv/resources/organizations/RIVM"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.21945/C1804A27-5878-40CC-AFE9-0C99B1B1A7EC",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "doi:10.21945/C1804A27-5878-40CC-AFE9-0C99B1B1A7EC",
+      "dct:title": "Geluidhinder vliegtuigen 2024",
+      "dct:description": "Map of the percentage of the population that is seriously bothered by aircraft noise, by municipality and neighbourhood. Based on the Gezondheidsmonitor Volwassenen en Ouderen 2024 (GGD health survey, age 18+). Published as OGC WMS and WFS layers.",
+      "dct:creator": {
+        "@type": "foaf:Agent",
+        "foaf:name": "RIVM"
+      },
+      "dcat:keyword": [
+        "geluid",
+        "hinder",
+        "vliegtuigen",
+        "GGD",
+        "gezondheid"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/HEAL",
+        "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+      ],
+      "dct:spatial": "http://publications.europa.eu/resource/authority/country/NLD",
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2024-01-01",
+        "dcat:endDate": "2024-12-31"
+      },
+      "dct:issued": "2026-06-23",
+      "dct:modified": "2024-12-31",
+      "dct:language": "nl",
+      "dct:accessRights": "Openbaar (public)",
+      "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dct:bibliographicCitation": "RIVM, 2026, \"Geluidhinder vliegtuigen 2024\", https://doi.org/10.21945/C1804A27-5878-40CC-AFE9-0C99B1B1A7EC, RIVM, V1",
+      "dcat:landingPage": "https://datacatalogus.rivm.nl/dataset.xhtml?persistentId=doi:10.21945/C1804A27-5878-40CC-AFE9-0C99B1B1A7EC",
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "WMS — rivm_20251201_geluidhinder_gem_vliegtuig_2024",
+          "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "dcat:accessURL": "https://data.rivm.nl/geo/alo/wms?request=GetCapabilities",
+          "dct:conformsTo": "http://www.opengis.net/def/serviceType/ogc/wms"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "WFS — alo:rivm_20251201_geluidhinder_gem_vliegtuig_2024",
+          "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "dcat:accessURL": "https://data.rivm.nl/geo/alo/wfs?request=GetCapabilities",
+          "dct:conformsTo": "http://www.opengis.net/def/serviceType/ogc/wfs"
+        }
+      ],
+      "dct:relation": [
+        "https://data.rivm.nl/meta/srv/dut/catalog.search#/metadata/5523b4a4-dd82-4057-910c-9575418b563f"
+      ],
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/rivm/policy/geluidhinder-vliegtuigen-2024",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://data.rivm.nl/meta/srv/resources/organizations/RIVM"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use"
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://data.rivm.nl/meta/srv/resources/organizations/RIVM"
+      }
+    }
+  ]
+}

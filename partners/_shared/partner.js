@@ -8,7 +8,7 @@
   const id = (x) => (x && typeof x === "object" ? x["@id"] : x);
   const short = (iri) => String(iri || "").replace("http://www.w3.org/ns/odrl/2/", "").replace(/^odrl:/, "")
     .replace("http://publications.europa.eu/resource/authority/data-theme/", "")
-    .replace("http://publications.europa.eu/resource/authority/country/", "");
+    .replace("http://publications.europa.eu/resource/authority/country/", "").replace("https://w3id.org/digilab/odrl#", "");
 
   const raw = await (await fetch("catalog.jsonld")).json();
   const pub = raw["dct:publisher"] || {};
@@ -52,17 +52,21 @@
 
   const main = document.createElement("main");
   document.body.append(main);
-  const assets = [...arr(raw["dcat:dataset"]).map((d) => [d, false]), ...arr(raw["dcat:resource"]).map((d) => [d, true])];
-  let shownSoftwareHeading = false;
-  for (const [d, sw] of assets) {
+  const assets = [...arr(raw["dcat:dataset"]).map((d) => [d, false]), ...arr(raw["dcat:resource"]).map((d) => [d, true]),
+                  ...arr(raw["dcat:service"]).map((d) => [d, "service"])];
+  let shownSoftwareHeading = false, shownServiceHeading = false;
+  for (const [d, kind] of assets) {
+    const sw = kind === true, svc = kind === "service";
     if (sw && !shownSoftwareHeading) { main.append(el(`<h2 class="section">Software</h2>`)); shownSoftwareHeading = true; }
+    if (svc && !shownServiceHeading) { main.append(el(`<h2 class="section">Services</h2>`)); shownServiceHeading = true; }
     const t = d["dct:temporal"] || {};
     const dist = arr(d["dcat:distribution"])[0] || {};
     const repo = id(d["schema:codeRepository"]);
-    const link = sw ? repo : (id(dist["dcat:downloadURL"]) || id(dist["dcat:accessURL"]));
-    const linkText = sw ? "Code repository" : dist["dcat:downloadURL"] ? "Download" : "Request access";
+    const link = sw ? repo : svc ? id(d["dcat:endpointURL"]) : (id(dist["dcat:downloadURL"]) || id(dist["dcat:accessURL"]));
+    const linkText = sw ? "Code repository" : svc ? "Service endpoint" : dist["dcat:downloadURL"] ? "Download" : "Access";
     const meta = sw
       ? `Software · ${esc(d["schema:programmingLanguage"])} · licence ${esc(short(id(d["dct:license"])).replace("https://spdx.org/licenses/", ""))}`
+      : svc ? `Service (dcat:DataService) · ${arr(d["dcat:theme"]).map((x) => esc(short(id(x)))).join(", ")} · ${esc(d["dct:accessRights"] || "")}`
       : `${arr(d["dcat:theme"]).map((x) => esc(short(id(x)))).join(", ")} · ${esc(short(id(d["dct:spatial"])))} · ${esc(t["dcat:startDate"])} – ${esc(t["dcat:endDate"])} · modified ${esc(d["dct:modified"])}`;
     const related = [...arr(d["dct:relation"]), ...arr(d["schema:isBasedOn"])].map(id);
     const card = el(`<section class="ds">
@@ -76,7 +80,7 @@
       <div class="actions">
         ${link ? `<a href="${esc(link)}">${linkText} ↗</a>` : ""}
         <a href="${CAT}/?dataset=${encodeURIComponent(d["@id"])}">View in DigiLab catalogue ↗</a>
-        <button class="link">DCAT for this ${sw ? "resource" : "dataset"}</button>
+        <button class="link">DCAT for this ${sw ? "resource" : svc ? "service" : "dataset"}</button>
       </div>
       <pre hidden></pre></section>`);
     card.querySelector("button").onclick = () => {

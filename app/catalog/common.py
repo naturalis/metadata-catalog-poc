@@ -18,6 +18,7 @@ from .codemeta import to_codemeta
 ODRL = Namespace("http://www.w3.org/ns/odrl/2/")
 SDO = Namespace("http://schema.org/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
+DIGILAB_ODRL = "https://w3id.org/digilab/odrl#"  # demo ODRL profile terms (e.g. the authenticate duty)
 
 HERE = os.path.dirname(__file__)
 PARTNER_BASE = os.environ.get("PARTNER_BASE", "http://localhost:8080")            # used to fetch
@@ -143,8 +144,9 @@ def _short(term):
     if term is None:
         return None
     s = str(term)
-    for ns in (str(ODRL), "http://publications.europa.eu/resource/authority/data-theme/",
+    for ns in (str(ODRL), DIGILAB_ODRL, "http://publications.europa.eu/resource/authority/data-theme/",
                "http://publications.europa.eu/resource/authority/country/",
+               "http://publications.europa.eu/resource/authority/continent/",
                "https://www.iana.org/assignments/media-types/"):
         if s.startswith(ns):
             return s[len(ns):]
@@ -178,6 +180,19 @@ def extract_policy(g, policy):
     }
 
 
+def _distributions(g, ds):
+    out = []
+    for d in g.objects(ds, DCAT.distribution):
+        url = g.value(d, DCAT.downloadURL) or g.value(d, DCAT.accessURL)
+        out.append({
+            "title": str(g.value(d, DCTERMS.title) or ""),
+            "url": str(url or ""),
+            "download": g.value(d, DCAT.downloadURL) is not None,
+            "format": _short(g.value(d, DCAT.mediaType) or g.value(d, DCTERMS.conformsTo)) or "",
+        })
+    return sorted(out, key=lambda x: (not x["download"], x["title"]))
+
+
 def _variables(g, ds):
     out = []
     for v in g.objects(ds, SDO.variableMeasured):
@@ -194,7 +209,8 @@ def _raw_node(g, ds):
     raw = getattr(g, "raw_json", None)
     if not isinstance(raw, dict):
         return None
-    for node in (raw.get("dcat:dataset", []) or []) + (raw.get("dcat:resource", []) or []):
+    nodes = [n for k in ("dcat:dataset", "dcat:resource", "dcat:service") for n in (raw.get(k, []) or [])]
+    for node in nodes:
         if isinstance(node, dict) and node.get("@id") == str(ds):
             out = {"@context": raw.get("@context")}
             out.update(node)
@@ -217,9 +233,11 @@ def dataset_dcat(g, ds):
 
 
 def _assets(g):
-    """Datasets, plus software published as DCAT 3 catalogue resources."""
+    """Datasets, software published as DCAT 3 catalogue resources, and services (dcat:DataService, e.g. compute)."""
     for ds in g.subjects(RDF.type, DCAT.Dataset):
         yield ds, "dataset"
+    for sv in g.subjects(RDF.type, DCAT.DataService):
+        yield sv, "service"
     for sw in g.subjects(RDF.type, SDO.SoftwareSourceCode):
         if (sw, RDF.type, DCAT.Dataset) not in g:
             yield sw, "software"
@@ -233,7 +251,7 @@ def extract_datasets(g, source):
     for ds, asset_type in _assets(g):
         pub = g.value(ds, DCTERMS.publisher)
         temporal = g.value(ds, DCTERMS.temporal)
-        dist = next(iter(g.objects(ds, DCAT.distribution)), None)
+        dists = _distributions(g, ds)
         row = {
             "id": str(ds),
             "asset_type": asset_type,
@@ -253,9 +271,17 @@ def extract_datasets(g, source):
             "temporal_end": str(g.value(temporal, DCAT.endDate) or "") if temporal else "",
             "modified": str(g.value(ds, DCTERMS.modified) or ""),
             "license": str(g.value(ds, DCTERMS.license) or ""),
-            "media_type": _short(g.value(dist, DCAT.mediaType)) if dist else None,
-            "download_url": str(g.value(dist, DCAT.downloadURL) or "") if dist else "",
-            "access_url": str(g.value(dist, DCAT.accessURL) or "") if dist else "",
+            "media_type": dists[0]["format"] if dists else None,
+            "download_url": dists[0]["url"] if dists and dists[0]["download"] else "",
+            "access_url": dists[0]["url"] if dists and not dists[0]["download"] else "",
+            "distributions": dists,
+            "access_rights": str(g.value(ds, DCTERMS.accessRights) or ""),
+            "rights": str(g.value(ds, DCTERMS.rights) or ""),
+            "citation": str(g.value(ds, DCTERMS.bibliographicCitation) or ""),
+            "creator": str(g.value(g.value(ds, DCTERMS.creator), FOAF.name) or ""),
+            "endpoint_url": str(g.value(ds, DCAT.endpointURL) or ""),
+            "endpoint_description": str(g.value(ds, DCAT.endpointDescription) or ""),
+            "conforms_to": sorted(str(c) for c in g.objects(ds, DCTERMS.conformsTo)),
             "variables": _variables(g, ds),
             "landing_page": str(g.value(ds, DCAT.landingPage) or ""),
             "code_repository": str(g.value(ds, SDO.codeRepository) or ""),
@@ -271,7 +297,7 @@ def extract_datasets(g, source):
         row["policy_jsonld"] = row["dcat"].get("odrl:hasPolicy") if isinstance(row["dcat"], dict) else None
         if asset_type == "software":
             row["codemeta"] = to_codemeta(row)
-        else:
+        elif asset_type == "dataset":
             row["cdif"] = to_cdif(row)
         rows.append(row)
     return sorted(rows, key=lambda r: r["id"])

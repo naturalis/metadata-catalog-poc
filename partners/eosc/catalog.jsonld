@@ -1,0 +1,162 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "schema:unitCode": {
+      "@type": "@id"
+    },
+    "schema:codeRepository": {
+      "@type": "@id"
+    },
+    "dct:relation": {
+      "@type": "@id"
+    },
+    "schema:isBasedOn": {
+      "@type": "@id"
+    },
+    "dcat:resource": {
+      "@container": "@set"
+    },
+    "schema:propertyID": {
+      "@type": "@id"
+    },
+    "dcat:dataset": {
+      "@container": "@set"
+    },
+    "dcat:theme": {
+      "@type": "@id"
+    },
+    "dct:spatial": {
+      "@type": "@id"
+    },
+    "dct:license": {
+      "@type": "@id"
+    },
+    "dcat:landingPage": {
+      "@type": "@id"
+    },
+    "dcat:downloadURL": {
+      "@type": "@id"
+    },
+    "dcat:accessURL": {
+      "@type": "@id"
+    },
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "odrl:action": {
+      "@type": "@id"
+    },
+    "odrl:leftOperand": {
+      "@type": "@id"
+    },
+    "odrl:operator": {
+      "@type": "@id"
+    },
+    "dct:modified": {
+      "@type": "xsd:date"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:date"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:date"
+    },
+    "dct:issued": {
+      "@type": "xsd:date"
+    },
+    "dcat:endpointURL": {
+      "@type": "@id"
+    },
+    "dcat:service": {
+      "@container": "@set"
+    },
+    "dcat:mediaType": {
+      "@type": "@id"
+    },
+    "dcat:servesDataset": {
+      "@type": "@id"
+    },
+    "dcat:endpointDescription": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://partners.example/eosc/catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": "EOSC EU Node — Resource Hub (excerpt)",
+  "dct:description": "One EOSC EU Node service, rewritten as a DCAT-AP dcat:DataService with an ODRL offer. Service description from the EOSC Resource Hub; the ODRL offer is this demo's reading of its access conditions.",
+  "dct:publisher": {
+    "@id": "https://commission.europa.eu",
+    "@type": "foaf:Agent",
+    "foaf:name": "European Commission — EOSC EU Node"
+  },
+  "dcat:service": [
+    {
+      "@id": "https://hdl.handle.net/21.11166/3DFto8",
+      "@type": "dcat:DataService",
+      "dct:identifier": "21.11166/3DFto8",
+      "dct:title": "Cloud Container Platform (CCP)",
+      "dct:description": "Cloud-based compute service of the EOSC EU Node, built on OKD (the community distribution of Kubernetes behind Red Hat OpenShift). It automates the deployment, scaling and management of containerised research applications, so a workflow can run next to the data it needs rather than moving the data. Access requires an EOSC EU Node account (EOSC AAI).",
+      "dcat:keyword": [
+        "compute",
+        "containers",
+        "Kubernetes",
+        "OKD",
+        "workflows",
+        "EOSC"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/TECH"
+      ],
+      "dct:spatial": "http://publications.europa.eu/resource/authority/continent/EUROPE",
+      "dct:language": "en",
+      "dct:license": "https://open-science-cloud.ec.europa.eu/support/acceptable-use-policy",
+      "dct:accessRights": "Authenticated users of the EOSC EU Node (EOSC AAI)",
+      "dcat:landingPage": "https://open-science-cloud.ec.europa.eu/resources/services/21.11166%2F3DFto8",
+      "dcat:endpointURL": "https://open-science-cloud.ec.europa.eu/resources/services/21.11166%2F3DFto8",
+      "dcat:endpointDescription": "https://open-science-cloud.ec.europa.eu/sites/default/files/2025-10/EOSC-EU-NODE-Fact-Sheet-Cloud-Container-Platform.pdf",
+      "dct:conformsTo": "https://kubernetes.io/docs/reference/kubernetes-api/",
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/eosc/policy/ccp",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://commission.europa.eu"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use",
+            "odrl:constraint": [
+              {
+                "odrl:leftOperand": "odrl:purpose",
+                "odrl:operator": "odrl:isAnyOf",
+                "odrl:rightOperand": [
+                  "research",
+                  "public-task",
+                  "conservation"
+                ]
+              }
+            ],
+            "odrl:duty": [
+              {
+                "odrl:action": "https://w3id.org/digilab/odrl#authenticate"
+              }
+            ]
+          }
+        ],
+        "odrl:prohibition": [
+          {
+            "odrl:action": "odrl:distribute"
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://commission.europa.eu"
+      },
+      "dct:rights": "EOSC EU Node Acceptable Use Policy and User Access Policy (https://open-science-cloud.ec.europa.eu/support/user-access-policy): primarily for academic research and higher education in Europe; use consumes EOSC credits."
+    }
+  ]
+}

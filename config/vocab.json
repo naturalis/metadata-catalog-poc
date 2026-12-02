@@ -124,6 +124,27 @@
       "label": "iBOL Europe species target list",
       "scheme": "resource",
       "match": "resource"
+    },
+    "landbouw": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_203",
+      "label": "agriculture (nl: landbouw)",
+      "scheme": "AGROVOC",
+      "match": "exact",
+      "via": "AGROVOC skos:prefLabel@nl \"landbouw\"",
+      "also": [
+        {
+          "iri": "http://www.eionet.europa.eu/gemet/theme/2",
+          "label": "agriculture (GEMET theme)",
+          "scheme": "GEMET",
+          "match": "exact"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/data-theme/AGRI",
+          "label": "Agriculture, fisheries, forestry and food",
+          "scheme": "EU data theme",
+          "match": "broad"
+        }
+      ]
     }
   },
   "purposes": {
@@ -158,6 +179,18 @@
       "label": "Energy",
       "scheme": "EU data themes",
       "match": "exact"
+    },
+    "HEAL": {
+      "iri": "http://publications.europa.eu/resource/authority/data-theme/HEAL",
+      "label": "Health",
+      "scheme": "EU data themes",
+      "match": "exact"
+    },
+    "TECH": {
+      "iri": "http://publications.europa.eu/resource/authority/data-theme/TECH",
+      "label": "Science and technology",
+      "scheme": "EU data themes",
+      "match": "exact"
     }
   },
   "lookup_services": [
@@ -180,6 +213,11 @@
       "name": "AGROVOC",
       "url": "https://agrovoc.fao.org/",
       "note": "FAO multilingual agricultural thesaurus"
+    },
+    {
+      "name": "GEMET",
+      "url": "https://www.eionet.europa.eu/gemet/",
+      "note": "EEA environmental thesaurus — used by RIVM's own GeoNetwork records"
     }
   ]
 }

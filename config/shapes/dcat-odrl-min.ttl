@@ -32,3 +32,13 @@ ex:SoftwareShape a sh:NodeShape ;
   sh:property [ sh:path schema:codeRepository ; sh:minCount 1 ; sh:message "Software needs a code repository" ] ;
   sh:property [ sh:path odrl:hasPolicy ;        sh:minCount 1 ; sh:class odrl:Offer ;
                 sh:message "Software needs a machine-readable ODRL offer" ] .
+
+# Services (dcat:DataService) — e.g. a compute platform offered next to the data.
+ex:ServiceShape a sh:NodeShape ;
+  sh:targetClass dcat:DataService ;
+  sh:property [ sh:path dct:title ;          sh:minCount 1 ; sh:message "Service needs a title" ] ;
+  sh:property [ sh:path dct:description ;    sh:minCount 1 ; sh:message "Service needs a description" ] ;
+  sh:property [ sh:path dct:publisher ;      sh:minCount 1 ; sh:message "Service needs a publisher" ] ;
+  sh:property [ sh:path dcat:endpointURL ;   sh:minCount 1 ; sh:message "Service needs an endpoint URL" ] ;
+  sh:property [ sh:path odrl:hasPolicy ;     sh:minCount 1 ; sh:class odrl:Offer ;
+                sh:message "Service needs a machine-readable ODRL offer" ] .

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">DigiLab catalogue: ask, find, connect, retrieve and compute</title>
+  <desc id="d">Users ask in plain words; the DigiLab catalogue searches harvested DCAT-AP catalogues and evaluates ODRL offers; partners each publish one catalogue file; data, code and compute stay with the partner and are reached under the stated terms.</desc>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b73"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b6c"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0601a"/></marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; }
+      .stage { font-size: 13px; letter-spacing: 2px; fill: #5b6b73; }
+      .ask { fill: #f9e6d8; }
+      .askh { font-size: 11px; letter-spacing: 1px; fill: #c0601a; }
+      .askq { font-size: 14px; fill: #1d2a30; }
+      .asks { font-size: 12px; fill: #6b7a80; }
+      .box { fill: #ffffff; stroke: #c9d3d6; stroke-width: 1.2; }
+      .teal { fill: #ddefec; stroke: #0f7b6c; stroke-width: 1.6; }
+      .h { font-size: 15px; font-weight: 600; fill: #1d2a30; }
+      .b { font-size: 13px; fill: #1d2a30; }
+      .s { font-size: 11.5px; fill: #5b6b73; }
+      .badge { fill: #0f7b6c; }
+      .badget { font-size: 10px; fill: #fff; letter-spacing: .5px; }
+      .big { font-size: 20px; font-weight: 700; fill: #1d2a30; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1238" height="798" rx="14" fill="#fbfcfc" stroke="#d5dcde"/>
+
+  <!-- stage headers -->
+  <text x="30" y="42" class="stage mono">1 · ASK</text>
+  <text x="330" y="42" class="stage mono">2 · FIND</text>
+  <text x="640" y="42" class="stage mono">3 · CONNECT</text>
+  <text x="930" y="42" class="stage mono">4 · RETRIEVE &amp; COMPUTE</text>
+  <line x1="30" y1="56" x2="1210" y2="56" stroke="#c9d3d6"/>
+
+  <!-- 1 ASK -->
+  <rect class="ask" x="30" y="80" width="260" height="118" rx="8"/>
+  <text x="44" y="102" class="askh mono">RESEARCHER · FAIR2GROW</text>
+  <text x="44" y="126" class="askq">Which data on agriculture and</text>
+  <text x="44" y="145" class="askq">water in NL may I use for my</text>
+  <text x="44" y="164" class="askq">research, and on what terms?</text>
+  <text x="44" y="186" class="asks">searches “landbouw”, purpose: research</text>
+
+  <rect class="ask" x="30" y="214" width="260" height="118" rx="8"/>
+  <text x="44" y="236" class="askh mono">POLICY ADVISOR · MUNICIPALITY</text>
+  <text x="44" y="260" class="askq">Where is aircraft noise nuisance</text>
+  <text x="44" y="279" class="askq">highest — and may we reuse the</text>
+  <text x="44" y="298" class="askq">map commercially?</text>
+  <text x="44" y="320" class="asks">asks about fitness, not formats</text>
+
+  <rect class="ask" x="30" y="348" width="260" height="118" rx="8"/>
+  <text x="44" y="370" class="askh mono">MODELLER · DELTARES</text>
+  <text x="44" y="394" class="askq">Where can I run my container</text>
+  <text x="44" y="413" class="askq">workflow next to these data,</text>
+  <text x="44" y="432" class="askq">without moving them?</text>
+  <text x="44" y="454" class="asks">asset type: service (compute)</text>
+
+  <text x="30" y="510" class="big">Search + purpose</text>
+  <text x="30" y="532" class="b">The question carries intent: purpose,</text>
+  <text x="30" y="550" class="b">place of use, action (use · distribute · modify).</text>
+
+  <path d="M290,139 C312,139 310,190 326,205" fill="none" stroke="#c0601a" stroke-width="1.8" marker-end="url(#ao)"/>
+  <path d="M290,273 C308,273 310,240 326,228" fill="none" stroke="#c0601a" stroke-width="1.8" marker-end="url(#ao)"/>
+  <path d="M290,407 C312,407 310,270 326,252" fill="none" stroke="#c0601a" stroke-width="1.8" marker-end="url(#ao)"/>
+
+  <!-- 2 FIND -->
+  <rect class="teal" x="330" y="80" width="270" height="316" rx="10"/>
+  <text x="346" y="104" class="s mono" fill="#0f7b6c">DIGILAB CATALOGUE</text>
+  <text x="346" y="132" class="big">Question → verdict</text>
+  <text x="346" y="156" class="s">Searches a harvested index of partner</text>
+  <text x="346" y="172" class="s">catalogues and evaluates every offer</text>
+  <text x="346" y="188" class="s">against your request.</text>
+  <rect class="box" x="346" y="204" width="238" height="52" rx="6"/>
+  <text x="358" y="226" class="b" font-weight="600">SHACL minimum</text>
+  <text x="358" y="245" class="s mono">conformant? title, licence, offer</text>
+  <rect class="box" x="346" y="266" width="238" height="52" rx="6"/>
+  <text x="358" y="288" class="b" font-weight="600">Vocabularies</text>
+  <text x="358" y="307" class="s mono">landbouw → AGROVOC c_203</text>
+  <rect class="box" x="346" y="328" width="238" height="52" rx="6"/>
+  <text x="358" y="350" class="b" font-weight="600">ODRL evaluation</text>
+  <text x="358" y="369" class="s mono">allowed · duties · not allowed</text>
+
+  <line x1="465" y1="396" x2="465" y2="430" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="474" y="418" class="s mono">results</text>
+  <rect x="330" y="436" width="270" height="150" rx="10" fill="none" stroke="#0f7b6c" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="346" y="460" class="s mono" fill="#0f7b6c">RESULT CARDS</text>
+  <text x="346" y="484" class="b">dataset · software · service</text>
+  <text x="346" y="504" class="s">each with its terms, duties and</text>
+  <text x="346" y="520" class="s">views: DCAT-AP · CDIF · CodeMeta</text>
+  <rect x="346" y="534" width="70" height="38" rx="4" fill="#d9f1e1"/><text x="354" y="557" class="s" fill="#1f6f50">Allowed</text>
+  <rect x="422" y="534" width="74" height="38" rx="4" fill="#fdf1d6"/><text x="430" y="557" class="s" fill="#8a5a00">+ duties</text>
+  <rect x="502" y="534" width="84" height="38" rx="4" fill="#f9dcdc"/><text x="510" y="557" class="s" fill="#9b2c2c">Not allowed</text>
+  <line x1="465" y1="586" x2="465" y2="616" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="385" y="620" width="160" height="40" rx="20" fill="#fff" stroke="#c9d3d6"/>
+  <text x="465" y="645" class="h" text-anchor="middle">Decision</text>
+  <text x="465" y="680" class="s mono" text-anchor="middle">use · request access · move on</text>
+
+  <!-- harvest arrows 2 <- 3 -->
+  <g stroke="#5b6b73" stroke-width="1.3" fill="none">
+    <path d="M640,106 C620,106 618,170 604,182"/>
+    <path d="M640,166 C622,166 620,190 604,196"/>
+    <path d="M640,226 C624,226 620,212 604,210"/>
+    <path d="M640,286 C624,286 620,232 604,226"/>
+    <path d="M640,346 C622,346 620,250 604,242"/>
+    <path d="M640,406 C620,406 620,270 604,258"/>
+  </g>
+  <text x="624" y="560" class="s mono" transform="rotate(-90 624 560)">harvest DCAT + ODRL</text>
+
+  <!-- 3 CONNECT -->
+  <g>
+    <rect class="box" x="640" y="82" width="240" height="48" rx="6"/><rect class="badge" x="652" y="94" width="44" height="24" rx="4"/><text x="674" y="110" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="104" class="b" font-weight="600">KNMI</text><text x="708" y="121" class="s">weather · climate</text>
+    <rect class="box" x="640" y="142" width="240" height="48" rx="6"/><rect class="badge" x="652" y="154" width="44" height="24" rx="4"/><text x="674" y="170" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="164" class="b" font-weight="600">Deltares</text><text x="708" y="181" class="s">FTO greenhouse emissions</text>
+    <rect class="box" x="640" y="202" width="240" height="48" rx="6"/><rect class="badge" x="652" y="214" width="44" height="24" rx="4"/><text x="674" y="230" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="224" class="b" font-weight="600">FAIR2GROW</text><text x="708" y="241" class="s">plant growth trials</text>
+    <rect class="box" x="640" y="262" width="240" height="48" rx="6"/><rect class="badge" x="652" y="274" width="44" height="24" rx="4"/><text x="674" y="290" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="284" class="b" font-weight="600">Naturalis</text><text x="708" y="301" class="s">occurrences · software</text>
+    <rect class="box" x="640" y="322" width="240" height="48" rx="6"/><rect class="badge" x="652" y="334" width="44" height="24" rx="4"/><text x="674" y="350" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="344" class="b" font-weight="600">RIVM</text><text x="708" y="361" class="s">nature water · aircraft noise</text>
+    <rect class="box" x="640" y="382" width="240" height="48" rx="6"/><rect class="badge" x="652" y="394" width="44" height="24" rx="4"/><text x="674" y="410" class="badget mono" text-anchor="middle">DCAT</text>
+    <text x="708" y="404" class="b" font-weight="600">EOSC EU Node</text><text x="708" y="421" class="s">Cloud Container Platform</text>
+  </g>
+  <text x="640" y="470" class="big">One file per partner</text>
+  <text x="640" y="492" class="b">catalog.jsonld: what exists (DCAT-AP)</text>
+  <text x="640" y="510" class="b">and what you may do (ODRL offer).</text>
+  <text x="640" y="536" class="s">Metadata and terms travel; partners keep</text>
+  <text x="640" y="552" class="s">their own systems (Dataverse, GeoNetwork…).</text>
+
+  <!-- 3 -> 4 -->
+  <g stroke="#0f7b6c" stroke-width="1.6" fill="none" marker-end="url(#at)">
+    <path d="M880,106 C905,106 905,118 926,118"/>
+    <path d="M880,166 C900,166 905,124 926,124"/>
+    <path d="M880,226 C905,226 905,140 926,136"/>
+    <path d="M880,286 C905,286 905,246 926,246"/>
+    <path d="M880,292 C905,292 905,330 926,338"/>
+    <path d="M880,346 C900,346 905,132 926,130"/>
+    <path d="M880,406 C905,406 905,440 926,440"/>
+  </g>
+
+  <!-- 4 RETRIEVE & COMPUTE -->
+  <rect class="box" x="930" y="82" width="280" height="80" rx="8"/>
+  <path d="M948,100 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z" fill="#0f7b6c"/>
+  <text x="972" y="110" class="h">Downloads &amp; OGC services</text>
+  <text x="948" y="140" class="s mono">ZIP · CSV · Parquet · WMS · WFS</text>
+
+  <rect class="box" x="930" y="196" width="280" height="80" rx="8"/>
+  <path d="M948,214 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z" fill="#0f7b6c"/>
+  <text x="972" y="224" class="h">Code repositories</text>
+  <text x="948" y="254" class="s mono">GitHub · Zenodo · CodeMeta</text>
+
+  <rect class="box" x="930" y="310" width="280" height="80" rx="8"/>
+  <path d="M948,328 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z" fill="#0f7b6c"/>
+  <text x="972" y="338" class="h">Restricted payloads</text>
+  <text x="948" y="368" class="s mono">request access · obtainConsent</text>
+
+  <rect class="teal" x="930" y="400" width="280" height="96" rx="8"/>
+  <g fill="none" stroke="#0f7b6c" stroke-width="1.6"><path d="M948,420 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z"/><path d="M964,420 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z"/><path d="M956,435 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 z"/></g>
+  <text x="992" y="430" class="h">Compute next to the data</text>
+  <text x="948" y="462" class="s mono">EOSC Cloud Container Platform</text>
+  <text x="948" y="480" class="s mono">OKD/Kubernetes · EOSC AAI login</text>
+
+  <rect class="teal" x="930" y="520" width="280" height="96" rx="8"/>
+  <text x="946" y="544" class="s mono" fill="#0f7b6c">EVERY ASSET</text>
+  <text x="946" y="568" class="b"><tspan font-weight="600">Describes itself</tspan> · DCAT-AP</text>
+  <text x="946" y="588" class="b"><tspan font-weight="600">States its terms</tspan> · ODRL offer</text>
+  <text x="946" y="608" class="b"><tspan font-weight="600">Stays put</tspan> · data does not move</text>
+
+  <text x="930" y="660" class="s">The catalogue states terms; enforcing them is</text>
+  <text x="930" y="676" class="s">a connector's job (Dataspace Protocol / EDC).</text>
+
+  <!-- themes -->
+  <line x1="30" y1="712" x2="1210" y2="712" stroke="#c9d3d6"/>
+  <text x="30" y="744" class="stage mono">THEMES</text>
+  <text x="160" y="744" class="h" font-size="18">Findable</text>
+  <text x="160" y="768" class="s" font-size="13">shared envelope + shared vocabularies</text>
+  <text x="520" y="744" class="h" font-size="18">Usable under terms</text>
+  <text x="520" y="768" class="s" font-size="13">purpose, place and action checked up front</text>
+  <text x="900" y="744" class="h" font-size="18">Federated</text>
+  <text x="900" y="768" class="s" font-size="13">data, code and compute stay with the provider</text>
+</svg>

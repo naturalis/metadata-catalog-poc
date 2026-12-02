@@ -90,10 +90,10 @@ details.raw summary { cursor:pointer; font-size:12px; color:var(--accent); }
 details.raw pre { background:#0f1522; color:#dfe6f2; padding:10px; border-radius:6px; font-size:11px; overflow:auto; max-height:320px; }
 .kind { display:inline-block; font-size:11px; font-weight:600; padding:0 6px; border-radius:4px; background:#e4ebf3; color:var(--accent); margin-right:4px; }
 .kind.sw { background:#efe6f7; color:#6a3d91; }
+.kind.svc { background:#e3f2ec; color:#1f6f50; }
+.vars.terms { line-height:1.5; }
 
 header p.mock { margin-top:6px; color:var(--ink); }
-details.adv { flex-basis:100%; font-size:13px; }
-details.adv summary { cursor:pointer; color:var(--muted); }
-.advrow { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-top:8px; }
+.advrow { flex-basis:100%; display:flex; gap:10px; flex-wrap:wrap; align-items:end; font-size:13px; }
 p.vocabnote { margin:0; padding:8px 28px; font-size:12px; color:var(--muted); background:#fff; border-bottom:1px solid var(--line); }
 p.vocabnote .leg { margin-left:6px; }

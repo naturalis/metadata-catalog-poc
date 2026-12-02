@@ -26,6 +26,9 @@
     <p>Nothing here is custom: partners publish <b>DCAT-AP</b> with <b>ODRL</b> offers, the agreed minimum is a
        <b>SHACL</b> shape, terms link to shared <b>vocabularies</b>, and the catalogue can re-serve every record as <b>CDIF</b>.</p></header>
 
+  <h2 id="flow">0 · The flow: ask → find → connect → retrieve &amp; compute</h2>
+  <p><a href="/static/flow.svg" target="_blank"><img src="/static/flow.svg" alt="Ask, find, connect, retrieve and compute: users ask with a purpose; the DigiLab catalogue searches harvested DCAT-AP catalogues and evaluates ODRL offers; each partner publishes one catalogue file; data, code and compute stay with the provider." style="width:100%;height:auto;border:0"></a></p>
+
   <h2 id="structure">1 · What a partner publishes</h2>
   <p>One JSON-LD file per partner. Organisation → datasets → distributions and access terms:</p>
   <div class="stack"><div class="box"><b><code>dcat:Catalog</code></b> — one per partner, with <code>dct:publisher</code> (<code>foaf:Agent</code>)
@@ -74,9 +77,9 @@
   <h2 id="odrl">3 · ODRL profile used for evaluation</h2>
   <p>ODRL defines the vocabulary but no standard evaluation algorithm, so the demo uses a deliberately small profile:</p>
   <table><tbody>
-    <tr><th>Actions</th><td><code>use</code> (covers all), <code>distribute</code></td></tr>
+    <tr><th>Actions</th><td><code>use</code> (covers all), <code>distribute</code>, <code>modify</code> (derivatives — e.g. the ND in CC-BY-NC-ND)</td></tr>
     <tr><th>Constraints</th><td><code>purpose</code>, <code>spatial</code> with <code>eq</code>, <code>neq</code>, <code>isAnyOf</code>, <code>isNoneOf</code></td></tr>
-    <tr><th>Duties</th><td><code>attribute</code>, <code>inform</code>, <code>obtainConsent</code> (→ request access), <code>compensate</code></td></tr>
+    <tr><th>Duties</th><td><code>attribute</code>, <code>inform</code>, <code>obtainConsent</code> (→ request access), <code>compensate</code>, and one demo-profile duty <code>digilab:authenticate</code> (sign in through EOSC AAI before using a service)</td></tr>
     <tr><th>Outcomes</th><td>Allowed · Allowed with duties · Request access · Depends on your request · Outside the offer · Not allowed</td></tr>
   </tbody></table>
   <p>The catalogue <b>states</b> the terms; it does not enforce them. Enforcement is the job of connectors that negotiate on the same offer.</p>
@@ -84,7 +87,7 @@
   <h2 id="governance">4 · Governance: the agreed minimum</h2>
   <p>Every harvested catalogue is checked against a SHACL shape. Agreeing this file <i>is</i> the metadata-governance
      conversation. Current rules: every dataset has a title, description, publisher, licence, at least one
-     distribution, and an ODRL offer with an assigner; software has a title, description, publisher, licence, code repository and an ODRL offer. <a href="/shape.ttl" target="_blank">View the shape (Turtle) ↗</a></p>
+     distribution, and an ODRL offer with an assigner; software has a title, description, publisher, licence, code repository and an ODRL offer; a service (<code>dcat:DataService</code>, e.g. compute) has a title, description, publisher, endpoint URL and an ODRL offer. <a href="/shape.ttl" target="_blank">View the shape (Turtle) ↗</a></p>
 
   <h2 id="vocab">5 · Vocabularies</h2>
   <p>Keywords, themes and ODRL purpose values link to concepts found through <b>ontology lookup services</b>. The links
@@ -96,6 +99,13 @@
   <p class="src">Two links are <i>related resources</i> rather than vocabulary terms (BOLD Systems, the iBOL Europe species
      target list) — shown as <b>link</b>. One is a <i>close</i> match only (sensitive species → EDAM “Data protection”) —
      shown as <b>≈</b>; a good example of why exact vs close matching matters.</p>
+  <p><b>Worked example — <code>landbouw</code>.</b> RIVM tags its records in Dutch. The keyword <code>landbouw</code> resolves to
+     AGROVOC <a href="http://aims.fao.org/aos/agrovoc/c_203" target="_blank">c_203 <i>agriculture</i></a> through the concept's Dutch
+     preferred label (<code>skos:prefLabel "landbouw"@nl</code>) — an <b>exact</b> match, so a search in English and a record in Dutch meet
+     at the same IRI. The same concept is a top-level theme in <a href="http://www.eionet.europa.eu/gemet/theme/2" target="_blank">GEMET</a>
+     (the thesaurus RIVM's own GeoNetwork uses), and sits under the EU data theme
+     <a href="http://publications.europa.eu/resource/authority/data-theme/AGRI" target="_blank">AGRI</a> (broader).
+     Other RIVM keywords (<code>grondwater</code>, <code>watervoorziening</code>, …) are left unmapped on purpose: they are Vocabulary Hub work.</p>
   <table><thead><tr><th>Term</th><th>Kind</th><th>Concept</th><th>Scheme</th><th>Match</th></tr></thead><tbody id="vocabrows"></tbody></table>
 
   <h2 id="access">6 · Access methods</h2>
@@ -133,8 +143,11 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 fetch("/api/vocab").then(r => r.json()).then(v => {
   const rows = [];
   for (const kind of ["keywords", "themes", "purposes"])
-    for (const [term, c] of Object.entries(v[kind] || {}))
-      rows.push(`<tr><td>${esc(term)}</td><td>${kind.slice(0, -1)}</td><td><a href="${esc(c.iri)}" target="_blank">${esc(c.label)} ↗</a></td><td>${esc(c.scheme)}</td><td>${esc(c.match || "exact")}</td></tr>`);
+    for (const [term, c] of Object.entries(v[kind] || {})) {
+      rows.push(`<tr><td>${esc(term)}</td><td>${kind.slice(0, -1)}</td><td><a href="${esc(c.iri)}" target="_blank">${esc(c.label)} ↗</a>${c.via ? `<div class="src">via ${esc(c.via)}</div>` : ""}</td><td>${esc(c.scheme)}</td><td>${esc(c.match || "exact")}</td></tr>`);
+      for (const a of c.also || [])
+        rows.push(`<tr><td></td><td class="src">also</td><td><a href="${esc(a.iri)}" target="_blank">${esc(a.label)} ↗</a></td><td>${esc(a.scheme)}</td><td>${esc(a.match)}</td></tr>`);
+    }
   rows.push(`<tr><td><i>public-task, conservation, sustainability, generalised, SHAP, …</i></td><td>—</td><td class="src">not yet mapped → Vocabulary Hub</td><td></td><td></td></tr>`);
   document.getElementById("vocabrows").innerHTML = rows.join("");
   document.getElementById("services").innerHTML = (v.lookup_services || []).map(s =>

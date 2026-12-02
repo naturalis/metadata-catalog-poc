@@ -1,7 +1,7 @@
 """A deliberately tiny ODRL evaluator for the demo.
 
 ODRL defines the vocabulary but not a standard evaluation algorithm, so this implements a
-minimal profile: actions (use covers everything), leftOperands purpose/spatial, operators
+minimal profile: actions (use covers everything; use/distribute/modify), leftOperands purpose/spatial, operators
 eq/neq/isAnyOf/isNoneOf. The catalogue *states* the terms; enforcement is a connector's job.
 """
 
@@ -10,6 +10,7 @@ DUTY_LABELS = {
     "inform": "inform the provider of your use",
     "obtainConsent": "request access from the provider",
     "compensate": "pay the provider",
+    "authenticate": "sign in through EOSC AAI (EOSC EU Node account; use consumes credits)",
 }
 
 

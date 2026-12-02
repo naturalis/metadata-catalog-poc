@@ -74,7 +74,7 @@ def _one(dataset_id):
 def search(q: str = "", purpose: str = "", spatial: str = "", action: str = "use",
            mode: str = Query("index", pattern="^(index|live)$"), only_conformant: bool = False,
            dataset: str = Query("", description="exact asset IRI"), source: str = "",
-           type: str = Query("", pattern="^(|dataset|software)$", description="asset type")):
+           type: str = Query("", pattern="^(|dataset|software|service)$", description="asset type")):
     """Search across partner catalogues; every hit carries a policy verdict for the stated request."""
     t0 = time.perf_counter()
     rows, errors = (_index_rows(q, dataset, source, type), []) if mode == "index" else _live_rows(q, dataset, source, type)

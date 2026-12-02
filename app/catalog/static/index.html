@@ -19,14 +19,14 @@
   <h1>Find data across different organisations and see what you may do with it</h1>
   <p>Partners each publish a DCAT-AP catalogue with ODRL access terms. This catalogue harvests them and checks them
      against the agreed minimum.</p>
-  <p class="mock"><b>All partner data is mock.</b></p>
+  <p class="mock"><b>Most partner data is mock.</b> The RIVM records and the EOSC compute service are real; their access terms are this demo's reading.</p>
 </header>
 <details class="explain" open>
   <summary>How this works</summary>
   <div class="tiles">
     <div class="tile"><div class="q">What exists</div><h3>Catalogue · DCAT-AP</h3>
       <p>Each partner publishes one file, <code>catalog.jsonld</code>: a <code>dcat:Catalog</code> listing its datasets
-         (and software as <code>dcat:Resource</code>). DCAT describes assets <b>at dataset level</b> — who, what, when, where,
+         (software as <code>dcat:Resource</code>, compute and other services as <code>dcat:DataService</code>). DCAT describes assets <b>at dataset level</b> — who, what, when, where,
          licence, where to get it — not what is inside them.</p></div>
     <div class="tile"><div class="q">What you may do</div><h3>Access terms · ODRL</h3>
       <p>Every asset carries a machine-readable <b>offer</b>: permissions, prohibitions, constraints (purpose, place of use)
@@ -46,9 +46,9 @@
      <a href="/standards">Standards &amp; mappings →</a></p>
 </details>
 <form class="search" id="f">
-  <label>Search<input name="q" placeholder="e.g. horticulture, greenhouse, species"></label>
+  <label>Search<input name="q" placeholder="e.g. horticulture, landbouw, geluid, compute"></label>
   <label>Asset type
-    <select name="type"><option value="">all</option><option value="dataset">datasets</option><option value="software">software</option></select></label>
+    <select name="type"><option value="">all</option><option value="dataset">datasets</option><option value="software">software</option><option value="service">services (compute)</option></select></label>
   <label>Intended purpose
     <select name="purpose">
       <option value="">(not stated)</option><option value="research" selected>research</option>
@@ -60,13 +60,13 @@
       <option value="EU">EU</option><option value="non-EU">outside EU</option></select></label>
   <input type="hidden" name="dataset"><input type="hidden" name="source">
   <button class="primary">Search</button>
-  <details class="adv" id="adv"><summary>Advanced options</summary><div class="advrow">
+  <div class="advrow">
     <label>Action
-      <select name="action"><option>use</option><option>distribute</option></select></label>
+      <select name="action"><option>use</option><option>distribute</option><option value="modify">modify / derive</option></select></label>
     <label>Access method
       <select name="mode"><option value="index">harvested index</option><option value="live">live federated query</option></select></label>
     <label class="check"><input type="checkbox" name="only_conformant"> only conformant metadata</label>
-  </div></details>
+  </div>
 </form>
 <p class="vocabnote">Keyword links are <b>examples</b> of ontology lookup — AgroPortal (e.g. Common Greenhouse Ontology),
   BioPortal (EDAM), NERC Vocabulary Server, AGROVOC — not curated mappings. <span class="leg"><b>≈</b> close match ·
@@ -108,7 +108,6 @@ let VOCAB = { purposes: {} }, LAST = [];
 const url = new URLSearchParams(location.search);
 for (const k of ["q", "type", "purpose", "spatial", "action", "mode", "dataset", "source"]) if (url.has(k)) F(k).value = url.get(k);
 if (url.get("only_conformant") === "true") F("only_conformant").checked = true;
-if ((url.get("action") || "use") !== "use" || (url.get("mode") || "index") !== "index" || url.has("only_conformant")) document.getElementById("adv").open = true;
 
 function purposeLink(v) {
   const c = VOCAB.purposes[v];
@@ -137,19 +136,30 @@ function tag(k) {
                   resource: `Related resource (not a vocabulary term): ${k.label}`,
                   none: `Not yet mapped — search ${k.scheme} (Vocabulary Hub candidate)` }[m];
   const text = { exact: esc(k.scheme), close: `≈ ${esc(k.scheme)}`, resource: "link", none: "?" }[m];
-  return `<span class="tag m-${m}"><button type="button" data-kw="${esc(k.term)}" title="Find everything with this keyword">${esc(k.term)}</button><a href="${esc(k.iri)}" target="_blank" title="${esc(title)}">${text} ↗</a></span>`;
+  const also = (k.also || []).map(a => `<a href="${esc(a.iri)}" target="_blank" title="${esc(a.match)} match — ${esc(a.scheme)}: ${esc(a.label)}">${a.match === "exact" ? "" : "⊃ "}${esc(a.scheme)} ↗</a>`).join("");
+  return `<span class="tag m-${m}"><button type="button" data-kw="${esc(k.term)}" title="Find everything with this keyword">${esc(k.term)}</button><a href="${esc(k.iri)}" target="_blank" title="${esc(title)}${k.via ? " — via " + esc(k.via) : ""}">${text} ↗</a>${also}</span>`;
 }
 function card(d, i) {
-  const e = d.evaluation, sw = d.asset_type === "software";
-  const link = sw ? d.code_repository : (d.download_url || d.access_url);
-  const linkText = sw ? "repository" : d.download_url ? "download" : "access / request";
+  const e = d.evaluation, sw = d.asset_type === "software", svc = d.asset_type === "service";
+  const link = sw ? d.code_repository : svc ? d.endpoint_url : (d.download_url || d.access_url);
+  const linkText = sw ? "repository" : svc ? "service endpoint" : d.download_url ? "download" : "access / request";
   const themes = d.themes.map(t => t.mapped ? `<a href="${esc(t.iri)}" target="_blank" title="EU data theme">${esc(t.label)}</a>` : esc(t.term)).join(", ");
   const vars = d.variables.length ? `<div class="lbl">Variables</div><div class="vars">${d.variables.map(v => esc(v.name)).join(" · ")}</div>` : "";
   const host = u => { try { return new URL(u).hostname.replace("www.", ""); } catch { return u; } };
   const rel = [...d.related, ...d.based_on].length ? `<div class="lbl">Related</div><div class="vars">${
     d.related.map(u => `<a href="${esc(u)}" target="_blank">${esc(u.startsWith("https://doi.org/") ? "doi:" + u.slice(16) : host(u) + (u.includes("/records/") ? " " + u.split("/").pop() : ""))} ↗</a>`).join(" · ")}${
     d.based_on.map(u => ` · based on <a href="${esc(u)}" target="_blank">${esc(host(u))} ↗</a>`).join("")}</div>` : "";
-  const src = sw ? `<span class="kind sw">Software</span> ${esc(d.programming_language)} · <a href="${esc(d.code_repository)}" target="_blank">${esc(d.code_repository.replace("https://", ""))}</a> · ${themes}`
+  const dists = (d.distributions || []).length > 1 ? `<div class="lbl">Distributions</div><div class="vars">${
+    d.distributions.map(x => `<a href="${esc(x.url)}" target="_blank">${esc(x.title || x.format || host(x.url))} ↗</a>`).join(" · ")}</div>` : "";
+  const terms = [d.access_rights && `<b>Access rights:</b> ${esc(d.access_rights)}`, d.rights && `<b>Terms of use:</b> ${esc(d.rights)}`,
+    d.license && `<b>Licence:</b> <a href="${esc(d.license)}" target="_blank">${esc(d.license.replace(/^https?:\/\//, ""))}</a>`,
+    d.citation && `<b>Cite as:</b> ${esc(d.citation)}`].filter(Boolean);
+  const termsHtml = terms.length && (d.access_rights || d.citation) ? `<div class="lbl">Published terms</div><div class="vars terms">${terms.join("<br>")}</div>` : "";
+  const svcInfo = svc ? `<div class="lbl">Service</div><div class="vars">endpoint <a href="${esc(d.endpoint_url)}" target="_blank">${esc(host(d.endpoint_url))} ↗</a>${
+    d.endpoint_description ? ` · <a href="${esc(d.endpoint_description)}" target="_blank">endpoint description ↗</a>` : ""}${
+    d.conforms_to.map(c => ` · conforms to <a href="${esc(c)}" target="_blank">${esc(host(c))} ↗</a>`).join("")}</div>` : "";
+  const src = svc ? `<span class="kind svc">Service</span> compute · ${themes} · ${esc(d.spatial)}`
+            : sw ? `<span class="kind sw">Software</span> ${esc(d.programming_language)} · <a href="${esc(d.code_repository)}" target="_blank">${esc(d.code_repository.replace("https://", ""))}</a> · ${themes}`
                  : `<span class="kind">Dataset</span> ${themes} · ${esc(d.spatial)} · ${esc(d.temporal_start)} – ${esc(d.temporal_end)} · modified ${esc(d.modified)}`;
   return `<div class="ds"><div>
     <div class="src">${src}</div>
@@ -157,11 +167,11 @@ function card(d, i) {
     <div class="desc">${esc(d.description) || "<i>No description</i>"}</div>
     <div class="tags">${d.keywords.map(tag).join("")}</div>
     ${d.conforms ? "" : `<div class="flag">Below agreed minimum: ${esc(d.conformance_issues.join("; "))}</div>`}
-    ${vars}${rel}
+    ${vars}${svcInfo}${dists}${termsHtml}${rel}
     ${odrl(d)}
     <div class="rep"><span class="src">View as:</span>
       <button class="link" data-rep="dcat" data-i="${i}">DCAT-AP (as published)</button>
-      ${sw ? `<button class="link" data-rep="codemeta" data-i="${i}">CodeMeta</button>`
+      ${svc ? "" : sw ? `<button class="link" data-rep="codemeta" data-i="${i}">CodeMeta</button>`
            : `<button class="link" data-rep="cdif" data-i="${i}">CDIF${d.variables.length ? "" : " (dataset level only)"}</button>`}
       <button class="link" data-rep="json" data-i="${i}">API record</button>
     </div></div>
