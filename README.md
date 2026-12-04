@@ -3,7 +3,8 @@
 A minimal cross-institutional catalogue showing the data space idea: **find data, software and compute services across
 partners, and see what you may do with them before contacting anyone.** Metadata and access terms travel; the data stays
 with the partner. Most partner data is mock; the two software assets are real Naturalis/BGE repositories, the two RIVM
-datasets are real records from datacatalogus.rivm.nl, and the compute service is the EOSC EU Node Cloud Container Platform.
+datasets are real records from datacatalogus.rivm.nl, the compute service is the EOSC EU Node Cloud Container Platform, and
+the SoilGrids collection is real, listed from the BMD project's STAC catalogue (a catalogue of catalogues).
 
 ![Ask → find → connect → retrieve & compute](app/catalog/static/flow.svg)
 
@@ -15,6 +16,7 @@ partner sites (nginx)                     DigiLab catalogue (FastAPI)
   /naturalis/   "  (+ 2 software assets)                                                  ├─ CodeMeta (generated, software)
   /rivm/        "  (2 real RIVM records, DOIs)                                                   └─ vocabulary links
   /eosc/        "  (compute: dcat:DataService)
+  /bmd/         "  (1 real STAC collection → DCAT; items stay in BMD's STAC API)
   /maris/       not registered yet  ──── register via UI / POST /api/sources ────►
 ```
 
@@ -111,6 +113,12 @@ app/catalog/api.py               search, dataset representations, catalogue regi
 11. **Compute is an asset too.** Set *Asset type* to *services (compute)* → EOSC EU Node *Cloud Container Platform*,
    a `dcat:DataService` with an endpoint and an ODRL offer: use for research/public task, duty to sign in through EOSC AAI.
    Purpose *commercial* → outside the offer. This is the "bring the compute to the data" half of the diagram.
+12. **A catalogue of catalogues.** Search `soil` → *SoilGrids (1000 m aggregated)*, published by the BMD project. BMD
+   runs its own STAC catalogue for geospatial layers; its DCAT file lists the collection **at overview level only**
+   (what, who, licence, coverage) with `dct:isPartOf` the BMD STAC API. Its distributions open the STAC collection,
+   its items and the STAC Browser: DigiLab helps you find it, the domain catalogue holds the detail. CC BY 4.0 →
+   allowed for any purpose, including *commercial*, *outside EU* and *distribute*, with a duty to attribute ISRIC.
+   The *digital asset types* panel next to the intro lists what kinds of asset the catalogue holds.
 
 ## Honest limits
 
@@ -130,6 +138,11 @@ app/catalog/api.py               search, dataset representations, catalogue regi
   record's quality statement; the GeoNetwork export still says 2016.
 - EOSC: the CCP's endpoint URL is its Resource Hub page, not the OKD console; `digilab:authenticate` is a demo ODRL
   profile term (there is no standard ODRL duty for "sign in via an AAI").
+- BMD/SoilGrids: metadata is taken from the STAC collection at bmd-stac.dryrun.link (a dry-run host); the ODRL offer
+  is this demo's reading of CC BY 4.0. The STAC description says 250 m (the native SoilGrids resolution); the
+  collection is ISRIC's 1000 m aggregate, so the DCAT record says both. Global coverage uses GeoNames *Earth* (6295630);
+  the STAC bbox is not carried over. The collection has no update date, so `dct:modified` is left out. Only the
+  collection is listed; harvesting STAC items into DCAT is out of scope.
 - The FAIR2GROW record is a placeholder: swap in the real 4TU dwarf tomato record and DOI.
 
 ## Notebook 

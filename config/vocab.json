@@ -145,6 +145,12 @@
           "match": "broad"
         }
       ]
+    },
+    "soil": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_7156",
+      "label": "soil",
+      "scheme": "AGROVOC",
+      "match": "exact"
     }
   },
   "purposes": {

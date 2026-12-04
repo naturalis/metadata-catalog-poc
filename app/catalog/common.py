@@ -144,6 +144,8 @@ def _short(term):
     if term is None:
         return None
     s = str(term)
+    if s.rstrip("/") == "https://sws.geonames.org/6295630":  # GeoNames "Earth" = global coverage
+        return "global"
     for ns in (str(ODRL), DIGILAB_ODRL, "http://publications.europa.eu/resource/authority/data-theme/",
                "http://publications.europa.eu/resource/authority/country/",
                "http://publications.europa.eu/resource/authority/continent/",

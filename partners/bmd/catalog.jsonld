@@ -1,0 +1,206 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "schema:unitCode": {
+      "@type": "@id"
+    },
+    "schema:codeRepository": {
+      "@type": "@id"
+    },
+    "dct:relation": {
+      "@type": "@id"
+    },
+    "schema:isBasedOn": {
+      "@type": "@id"
+    },
+    "dcat:resource": {
+      "@container": "@set"
+    },
+    "schema:propertyID": {
+      "@type": "@id"
+    },
+    "dcat:dataset": {
+      "@container": "@set"
+    },
+    "dcat:theme": {
+      "@type": "@id"
+    },
+    "dct:spatial": {
+      "@type": "@id"
+    },
+    "dct:license": {
+      "@type": "@id"
+    },
+    "dcat:landingPage": {
+      "@type": "@id"
+    },
+    "dcat:downloadURL": {
+      "@type": "@id"
+    },
+    "dcat:accessURL": {
+      "@type": "@id"
+    },
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "odrl:action": {
+      "@type": "@id"
+    },
+    "odrl:leftOperand": {
+      "@type": "@id"
+    },
+    "odrl:operator": {
+      "@type": "@id"
+    },
+    "dct:modified": {
+      "@type": "xsd:date"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:date"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:date"
+    },
+    "dct:issued": {
+      "@type": "xsd:date"
+    },
+    "dcat:endpointURL": {
+      "@type": "@id"
+    },
+    "dcat:service": {
+      "@container": "@set"
+    },
+    "dcat:mediaType": {
+      "@type": "@id"
+    },
+    "dcat:servesDataset": {
+      "@type": "@id"
+    },
+    "dcat:endpointDescription": {
+      "@type": "@id"
+    },
+    "dct:isPartOf": {
+      "@type": "@id"
+    },
+    "dct:source": {
+      "@type": "@id"
+    },
+    "dcat:spatialResolutionInMeters": {
+      "@type": "xsd:decimal"
+    }
+  },
+  "@id": "https://partners.example/bmd/catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": "Biodiversity Meets Data — geospatial STAC catalogue (excerpt)",
+  "dct:description": "A catalogue of catalogues example. BMD runs its own STAC API for geospatial layers; this DCAT-AP file lists one of its collections at overview level and points back to the STAC catalogue for items and assets. Metadata is from the real STAC collection; the ODRL offer is this demo's reading of its CC BY 4.0 licence.",
+  "dct:publisher": {
+    "@id": "https://doi.org/10.3030/101181294",
+    "@type": "foaf:Agent",
+    "foaf:name": "Biodiversity Meets Data (BMD) project — hosted by Naturalis"
+  },
+  "dct:source": "https://bmd-stac.dryrun.link",
+  "dcat:dataset": [
+    {
+      "@id": "https://bmd-stac.dryrun.link/collections/soilgrids_collection_1000m",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "soilgrids_collection_1000m",
+      "dct:title": "SoilGrids — global gridded soil information (1000 m aggregated)",
+      "dct:description": "Global maps of soil properties (bulk density, cation exchange capacity, coarse fragments, clay, sand, silt, nitrogen, pH, soil organic carbon, organic carbon density and stocks, water content at 10, 33 and 1500 kPa) at six standard depth intervals. Predicted by machine learning from over 230,000 WoSIS soil profiles and environmental covariates; produced at 250 m and aggregated by ISRIC to 1000 m. Published by BMD as a STAC collection: DigiLab lists the collection only, its items stay in the BMD STAC catalogue.",
+      "dct:creator": {
+        "@type": "foaf:Agent",
+        "foaf:name": "ISRIC – World Soil Information (Poggio et al.)"
+      },
+      "dcat:keyword": [
+        "soil",
+        "soil properties",
+        "soil organic carbon",
+        "clay",
+        "sand",
+        "silt",
+        "pH",
+        "nitrogen",
+        "SoilGrids",
+        "STAC"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/ENVI",
+        "http://publications.europa.eu/resource/authority/data-theme/AGRI"
+      ],
+      "dct:spatial": "https://sws.geonames.org/6295630/",
+      "dcat:spatialResolutionInMeters": 1000,
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "1905-04-01",
+        "dcat:endDate": "2016-07-05"
+      },
+      "dct:language": "en",
+      "dct:accessRights": "Public",
+      "dct:license": "https://creativecommons.org/licenses/by/4.0/",
+      "dct:bibliographicCitation": "Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E., and Rossiter, D.: SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty, SOIL, 7, 217–240, 2021. https://doi.org/10.5194/soil-7-217-2021",
+      "dcat:landingPage": "https://browser.moregeo.it/external/bmd-stac.dryrun.link/collections/soilgrids_collection_1000m",
+      "dct:conformsTo": "https://schemas.stacspec.org/v1.1.0/collection-spec/json-schema/collection.json",
+      "dct:isPartOf": "https://bmd-stac.dryrun.link",
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "STAC collection (JSON)",
+          "dct:license": "https://creativecommons.org/licenses/by/4.0/",
+          "dcat:accessURL": "https://bmd-stac.dryrun.link/collections/soilgrids_collection_1000m",
+          "dcat:mediaType": "https://www.iana.org/assignments/media-types/application/json",
+          "dct:conformsTo": "https://schemas.stacspec.org/v1.1.0/collection-spec/json-schema/collection.json"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "STAC items (GeoJSON)",
+          "dct:license": "https://creativecommons.org/licenses/by/4.0/",
+          "dcat:accessURL": "https://bmd-stac.dryrun.link/collections/soilgrids_collection_1000m/items",
+          "dcat:mediaType": "https://www.iana.org/assignments/media-types/application/geo+json"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "STAC Browser",
+          "dct:license": "https://creativecommons.org/licenses/by/4.0/",
+          "dcat:accessURL": "https://browser.moregeo.it/external/bmd-stac.dryrun.link/collections/soilgrids_collection_1000m",
+          "dcat:mediaType": "https://www.iana.org/assignments/media-types/text/html"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "Source files at ISRIC",
+          "dct:license": "https://creativecommons.org/licenses/by/4.0/",
+          "dcat:accessURL": "https://files.isric.org/soilgrids/latest/data_aggregated",
+          "dcat:mediaType": "https://www.iana.org/assignments/media-types/text/html"
+        }
+      ],
+      "dct:relation": [
+        "https://bmd-stac.dryrun.link",
+        "https://doi.org/10.5194/soil-7-217-2021",
+        "https://metadatacatalogue.lifewatch.eu/srv/api/records?uuid=8315df49-bde3-4138-8f71-9b722f3afd06"
+      ],
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/bmd/policy/soilgrids",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://isric.org/"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use",
+            "odrl:duty": [
+              {
+                "odrl:action": "odrl:attribute"
+              }
+            ]
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://doi.org/10.3030/101181294"
+      }
+    }
+  ]
+}
