@@ -15,11 +15,24 @@
   <a href="/docs">API</a>
   <a id="hosting" href="#">Partner sites ↗</a>
 </nav>
-<header>
-  <h1>Find data across different organisations and see what you may do with it</h1>
-  <p>Partners each publish a DCAT-AP catalogue with ODRL access terms. This catalogue harvests them and checks them
-     against the agreed minimum.</p>
-  <p class="mock"><b>Most partner data is mock.</b> The RIVM records and the EOSC compute service are real; their access terms are this demo's reading.</p>
+<header class="intro">
+  <div>
+    <h1>Find data across different organisations and see what you may do with it</h1>
+    <p>Partners each publish a DCAT-AP catalogue with ODRL access terms. This catalogue harvests them and checks them
+       against the agreed minimum.</p>
+    <p class="mock"><b>Most partner data is mock.</b> The RIVM records, the EOSC compute service and the BMD SoilGrids
+       collection are real; their access terms are this demo's reading.</p>
+  </div>
+  <aside class="assets" aria-label="Digital asset types">
+    <div class="lbl">Digital asset types in this catalogue</div>
+    <ul>
+      <li><b>Datasets</b> <code>dcat:Dataset</code><br><span>e.g. greenhouse gas emissions, species occurrences, RIVM maps</span></li>
+      <li><b>Software</b> <code>dcat:Resource</code> + <code>schema:SoftwareSourceCode</code><br><span>e.g. sdmdl, the BGE gap-list app</span></li>
+      <li><b>Compute services</b> <code>dcat:DataService</code><br><span>e.g. EOSC EU Node Cloud Container Platform</span></li>
+      <li><b>Collections from other catalogues</b> <code>dcat:Dataset</code> → <code>dct:isPartOf</code><br><span>e.g. SoilGrids, listed here, items kept in BMD's STAC catalogue</span></li>
+    </ul>
+    <div class="later">Later: models, workflows, vocabularies</div>
+  </aside>
 </header>
 <details class="explain" open>
   <summary>How this works</summary>
@@ -46,7 +59,7 @@
      <a href="/standards">Standards &amp; mappings →</a></p>
 </details>
 <form class="search" id="f">
-  <label>Search<input name="q" placeholder="e.g. horticulture, landbouw, geluid, compute"></label>
+  <label>Search<input name="q" placeholder="e.g. horticulture, landbouw, geluid, compute, soil"></label>
   <label>Asset type
     <select name="type"><option value="">all</option><option value="dataset">datasets</option><option value="software">software</option><option value="service">services (compute)</option></select></label>
   <label>Intended purpose
@@ -160,7 +173,7 @@ function card(d, i) {
     d.conforms_to.map(c => ` · conforms to <a href="${esc(c)}" target="_blank">${esc(host(c))} ↗</a>`).join("")}</div>` : "";
   const src = svc ? `<span class="kind svc">Service</span> compute · ${themes} · ${esc(d.spatial)}`
             : sw ? `<span class="kind sw">Software</span> ${esc(d.programming_language)} · <a href="${esc(d.code_repository)}" target="_blank">${esc(d.code_repository.replace("https://", ""))}</a> · ${themes}`
-                 : `<span class="kind">Dataset</span> ${themes} · ${esc(d.spatial)} · ${esc(d.temporal_start)} – ${esc(d.temporal_end)} · modified ${esc(d.modified)}`;
+                 : `<span class="kind">Dataset</span> ${themes} · ${esc(d.spatial)} · ${esc(d.temporal_start)} – ${esc(d.temporal_end)}${d.modified ? ` · modified ${esc(d.modified)}` : ""}`;
   return `<div class="ds"><div>
     <div class="src">${src}</div>
     <h3>${esc(d.title)}</h3>

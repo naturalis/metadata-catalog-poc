@@ -8,7 +8,8 @@
   const id = (x) => (x && typeof x === "object" ? x["@id"] : x);
   const short = (iri) => String(iri || "").replace("http://www.w3.org/ns/odrl/2/", "").replace(/^odrl:/, "")
     .replace("http://publications.europa.eu/resource/authority/data-theme/", "")
-    .replace("http://publications.europa.eu/resource/authority/country/", "").replace("https://w3id.org/digilab/odrl#", "");
+    .replace("http://publications.europa.eu/resource/authority/country/", "")
+    .replace(/^https:\/\/sws\.geonames\.org\/6295630\/?$/, "global").replace("https://w3id.org/digilab/odrl#", "");
 
   const raw = await (await fetch("catalog.jsonld")).json();
   const pub = raw["dct:publisher"] || {};
@@ -67,7 +68,7 @@
     const meta = sw
       ? `Software · ${esc(d["schema:programmingLanguage"])} · licence ${esc(short(id(d["dct:license"])).replace("https://spdx.org/licenses/", ""))}`
       : svc ? `Service (dcat:DataService) · ${arr(d["dcat:theme"]).map((x) => esc(short(id(x)))).join(", ")} · ${esc(d["dct:accessRights"] || "")}`
-      : `${arr(d["dcat:theme"]).map((x) => esc(short(id(x)))).join(", ")} · ${esc(short(id(d["dct:spatial"])))} · ${esc(t["dcat:startDate"])} – ${esc(t["dcat:endDate"])} · modified ${esc(d["dct:modified"])}`;
+      : `${arr(d["dcat:theme"]).map((x) => esc(short(id(x)))).join(", ")} · ${esc(short(id(d["dct:spatial"])))} · ${esc(t["dcat:startDate"])} – ${esc(t["dcat:endDate"])}${d["dct:modified"] ? ` · modified ${esc(d["dct:modified"])}` : ""}`;
     const related = [...arr(d["dct:relation"]), ...arr(d["schema:isBasedOn"])].map(id);
     const card = el(`<section class="ds">
       <div class="meta">${meta}</div>

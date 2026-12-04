@@ -97,3 +97,13 @@ header p.mock { margin-top:6px; color:var(--ink); }
 .advrow { flex-basis:100%; display:flex; gap:10px; flex-wrap:wrap; align-items:end; font-size:13px; }
 p.vocabnote { margin:0; padding:8px 28px; font-size:12px; color:var(--muted); background:#fff; border-bottom:1px solid var(--line); }
 p.vocabnote .leg { margin-left:6px; }
+
+header.intro { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+header.intro > div { flex:1 1 520px; }
+aside.assets { flex:0 1 380px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13px; }
+aside.assets .lbl { margin-top:0; }
+aside.assets ul { margin:0; padding:0; list-style:none; }
+aside.assets li { padding:5px 0; border-top:1px solid var(--line); }
+aside.assets li:first-child { border-top:0; }
+aside.assets li span, aside.assets .later { color:var(--muted); font-size:12px; }
+aside.assets code { font-size:11px; }
