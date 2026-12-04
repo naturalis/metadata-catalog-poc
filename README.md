@@ -11,7 +11,7 @@ the SoilGrids collection is real, listed from the BMD project's STAC catalogue (
 ```
 partner sites (nginx)                     DigiLab catalogue (FastAPI)
   /knmi/        index.html + catalog.jsonld ──harvest──► SHACL check ──► Parquet index (DuckDB) ──► search + ODRL evaluation
-  /deltares/    "            "                                                                   ├─ DCAT-AP (as published)
+  /deltares/    "            "                                                                   ├─ DCAT-AP · source record
   /fair2grow/   "            "              ◄──────── live federated query (no index) ──────────  ├─ CDIF (generated)
   /naturalis/   "  (+ 2 software assets)                                                  ├─ CodeMeta (generated, software)
   /rivm/        "  (2 real RIVM records, DOIs)                                                   └─ vocabulary links
@@ -91,7 +91,7 @@ app/catalog/api.py               search, dataset representations, catalogue regi
    (sensitive species → EDAM "Data protection"), `link` a related resource rather than a term (BOLD, iBOL Europe list).
    Purposes in the ODRL tree link to DPV. Dashed `?` links are unmapped terms — the Vocabulary Hub's job. Stress that
    these links are examples, not curated mappings. See *Standards & mappings → Vocabularies*.
-6. **Built on standards, many representations.** On a dataset: *DCAT-AP (as published)* vs *CDIF*. The tomato trial
+6. **Built on standards, many representations.** On a dataset: *DCAT-AP · source record* vs *CDIF*. The tomato trial
    describes its variables, so its CDIF includes `variableMeasured` with QUDT units; Deltares is dataset-level only.
    The *Standards & mappings* page has the field-by-field DCAT → CDIF table.
 6b. **Software is an asset too.** Set *Asset type* to *software* → sdmdl and the iBOL Europe / BGE gap-list app,

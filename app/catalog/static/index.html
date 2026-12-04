@@ -183,7 +183,7 @@ function card(d, i) {
     ${vars}${svcInfo}${dists}${termsHtml}${rel}
     ${odrl(d)}
     <div class="rep"><span class="src">View as:</span>
-      <button class="link" data-rep="dcat" data-i="${i}">DCAT-AP (as published)</button>
+      <button class="link" data-rep="dcat" data-i="${i}" title="The record as the partner published it; CDIF and CodeMeta are generated from it">DCAT-AP · source record</button>
       ${svc ? "" : sw ? `<button class="link" data-rep="codemeta" data-i="${i}">CodeMeta</button>`
            : `<button class="link" data-rep="cdif" data-i="${i}">CDIF${d.variables.length ? "" : " (dataset level only)"}</button>`}
       <button class="link" data-rep="json" data-i="${i}">API record</button>
