@@ -222,12 +222,12 @@
       "dcat:distribution": [
         {
           "@type": "dcat:Distribution",
-          "dct:title": "CSV (synthetic)",
+          "dct:title": "CSV — SYNTHETIC DEMO DATA, not real observations",
           "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
           "dcat:mediaType": {
             "@id": "https://www.iana.org/assignments/media-types/text/csv"
           },
-          "dcat:downloadURL": "files/sinderhoeve-edna.csv"
+          "dcat:downloadURL": "files/sinderhoeve-edna-SYNTHETIC.csv"
         }
       ],
       "schema:variableMeasured": [
@@ -316,6 +316,12 @@
           "schema:name": "target_gene",
           "schema:description": "Targeted marker gene (12S rRNA)",
           "schema:propertyID": "https://w3id.org/mixs/0000044"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "eventRemarks",
+          "schema:description": "Marks every row as synthetic demo data (not a real observation)",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/eventRemarks"
         }
       ],
       "odrl:hasPolicy": {
