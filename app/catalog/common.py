@@ -188,7 +188,7 @@ def _distributions(g, ds):
         url = g.value(d, DCAT.downloadURL) or g.value(d, DCAT.accessURL)
         out.append({
             "title": str(g.value(d, DCTERMS.title) or ""),
-            "url": str(url or ""),
+            "url": to_public(str(url or "")),  # relative partner links resolve against the internal fetch URL
             "download": g.value(d, DCAT.downloadURL) is not None,
             "format": _short(g.value(d, DCAT.mediaType) or g.value(d, DCTERMS.conformsTo)) or "",
         })

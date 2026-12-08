@@ -5,5 +5,6 @@
   {"id": "naturalis", "name": "Naturalis (mock)",          "url": "{PARTNER_BASE}/naturalis/catalog.jsonld"},
   {"id": "rivm",      "name": "RIVM (real records)",       "url": "{PARTNER_BASE}/rivm/catalog.jsonld"},
   {"id": "eosc",      "name": "EOSC EU Node (compute)",    "url": "{PARTNER_BASE}/eosc/catalog.jsonld"},
-  {"id": "bmd",       "name": "BMD STAC (catalogue of catalogues)", "url": "{PARTNER_BASE}/bmd/catalog.jsonld"}
+  {"id": "bmd",       "name": "BMD STAC (catalogue of catalogues)", "url": "{PARTNER_BASE}/bmd/catalog.jsonld"},
+  {"id": "wenr",      "name": "Wageningen Environmental Research (mock)", "url": "{PARTNER_BASE}/wenr/catalog.jsonld"}
 ]

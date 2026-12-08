@@ -4,7 +4,9 @@ A minimal cross-institutional catalogue showing the data space idea: **find data
 partners, and see what you may do with them before contacting anyone.** Metadata and access terms travel; the data stays
 with the partner. Most partner data is mock; the two software assets are real Naturalis/BGE repositories, the two RIVM
 datasets are real records from datacatalogus.rivm.nl, the compute service is the EOSC EU Node Cloud Container Platform, and
-the SoilGrids collection is real, listed from the BMD project's STAC catalogue (a catalogue of catalogues).
+the SoilGrids collection is real, listed from the BMD project's STAC catalogue (a catalogue of catalogues). The
+Sinderhoeve eDNA (Naturalis) and greenhouse gas flux (WENR) datasets are **synthetic**: no samples have been taken yet;
+they show how two organisations' data can be combined on a shared Darwin Core `eventID`.
 
 ![Ask → find → connect → retrieve & compute](app/catalog/static/flow.svg)
 
@@ -17,6 +19,7 @@ partner sites (nginx)                     DigiLab catalogue (FastAPI)
   /rivm/        "  (2 real RIVM records, DOIs)                                                   └─ vocabulary links
   /eosc/        "  (compute: dcat:DataService)
   /bmd/         "  (1 real STAC collection → DCAT; items stay in BMD's STAC API)
+  /wenr/        "  (synthetic Sinderhoeve GHG fluxes; joins Naturalis eDNA on dwc:eventID)
   /maris/       not registered yet  ──── register via UI / POST /api/sources ────►
 ```
 
@@ -56,7 +59,10 @@ app/catalog/codemeta.py          DCAT software record → CodeMeta 3.0 crosswalk
 app/catalog/policy.py            tiny ODRL evaluator (use/distribute/modify; purpose, spatial; eq/neq/isAnyOf/isNoneOf)
 app/catalog/static/flow.svg      the ask → find → connect → retrieve & compute diagram (also on /standards)
 app/catalog/harvest.py           harvester → data/index.parquet
-app/catalog/api.py               search, dataset representations, catalogue registration
+app/catalog/combine.py           join two partners' datasets on an identifier both declare (dwc:eventID …), after ODRL checks
+app/catalog/api.py               search, dataset representations, combine, catalogue registration
+partners/<org>/files/            demo data files a partner serves itself (synthetic Sinderhoeve CSVs)
+scripts/synthetic_sinderhoeve.py regenerates the synthetic Sinderhoeve CSVs
 ```
 
 ## API
@@ -68,6 +74,7 @@ app/catalog/api.py               search, dataset representations, catalogue regi
 | `GET /api/dataset/cdif?id=<iri>` | a dataset as CDIF (schema.org JSON-LD) |
 | `GET /api/dataset/codemeta?id=<iri>` | a software asset as CodeMeta (schema.org SoftwareSourceCode) |
 | `GET /api/dataset?id=<iri>` | flattened index record |
+| `GET /api/combine?a=<iri>&b=<iri>&key=dwc:eventID&purpose&spatial&action&format=json\|csv` | join two partners' datasets on a shared identifier (both offers checked; nothing stored) |
 | `GET/POST /api/sources`, `DELETE /api/sources/{id}` | list, register, remove catalogues |
 | `POST /api/harvest` · `GET /api/vocab` | re-harvest · vocabulary mappings |
 
@@ -153,3 +160,12 @@ app/catalog/api.py               search, dataset representations, catalogue regi
 
 - Beyvers et al. (2026), *Towards FAIR and federated data ecosystems for interdisciplinary research*,
   PLoS Comput Biol 22(2): e1013806 — see *Standards & mappings → Federation*.
+13. **Combine across organisations (synthetic data).** Search `sinderhoeve` → Naturalis' eDNA metabarcoding occurrences
+   and WENR's CH4/N2O chamber fluxes from the same experimental ditches. Each card shows *Combine across organisations*:
+   the catalogue found, **from the metadata alone**, that the partners linked the records (`dct:relation`) and that both
+   declare a variable with the Darwin Core identifier `dwc:eventID` (minted by the field station, reused by Naturalis).
+   Click *Combine on eventID* → both ODRL offers are checked, each partner's own CSV is fetched and joined with DuckDB:
+   one row per sampling event with taxa (eDNA) next to water temperature and fluxes (WENR), the duties of **both** offers
+   (attribute Naturalis and WENR), and coverage — ditch D06 has eDNA but no flux measurement. Set *Where used* to
+   *outside EU* and combine again → refused, because both offers are limited to NL/EU. The flux variables carry QUDT
+   units but no property term: no exact public term exists yet (Vocabulary Hub candidate).

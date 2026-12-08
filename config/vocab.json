@@ -151,6 +151,30 @@
       "label": "soil",
       "scheme": "AGROVOC",
       "match": "exact"
+    },
+    "eDNA": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_4091f5e2",
+      "label": "environmental DNA",
+      "scheme": "AGROVOC",
+      "match": "exact"
+    },
+    "metabarcoding": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_dd1560b3",
+      "label": "metabarcoding",
+      "scheme": "AGROVOC",
+      "match": "exact"
+    },
+    "methane": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_4784",
+      "label": "methane",
+      "scheme": "AGROVOC",
+      "match": "exact"
+    },
+    "nitrous oxide": {
+      "iri": "http://aims.fao.org/aos/agrovoc/c_12838",
+      "label": "nitrous oxide",
+      "scheme": "AGROVOC",
+      "match": "exact"
     }
   },
   "purposes": {
