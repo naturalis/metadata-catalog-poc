@@ -71,7 +71,7 @@
      <a href="/standards">Standards &amp; mappings →</a></p>
 </details>
 <form class="search" id="f">
-  <label>Search<input name="q" placeholder="e.g. horticulture, landbouw, geluid, compute, soil"></label>
+  <label>Search<input name="q" placeholder="e.g. horticulture, landbouw, geluid, compute, soil, sinderhoeve"></label>
   <label>Asset type
     <select name="type"><option value="">all</option><option value="dataset">datasets</option><option value="software">software</option><option value="service">services (compute)</option></select></label>
   <label>Intended purpose
@@ -119,6 +119,7 @@
     <div style="display:flex;gap:12px;align-items:center"><a id="vraw" target="_blank">open raw ↗</a>
       <button class="link" id="vcopy">copy</button><button id="vclose">Close</button></div></header>
   <pre id="vbody"></pre>
+  <div id="vhtml" hidden></div>
 </dialog>
 
 <script>
@@ -172,7 +173,9 @@ function card(d, i) {
   const vars = d.variables.length ? `<div class="lbl">Variables</div><div class="vars">${d.variables.map(v => esc(v.name)).join(" · ")}</div>` : "";
   const host = u => { try { return new URL(u).hostname.replace("www.", ""); } catch { return u; } };
   const rel = [...d.related, ...d.based_on].length ? `<div class="lbl">Related</div><div class="vars">${
-    d.related.map(u => `<a href="${esc(u)}" target="_blank">${esc(u.startsWith("https://doi.org/") ? "doi:" + u.slice(16) : host(u) + (u.includes("/records/") ? " " + u.split("/").pop() : ""))} ↗</a>`).join(" · ")}${
+    d.related.map(u => { const j = (d.joins || []).find(x => x.id === u);
+      return j ? `${esc(j.title)} <span class="src">(${esc(j.publisher)})</span>`
+               : `<a href="${esc(u)}" target="_blank">${esc(u.startsWith("https://doi.org/") ? "doi:" + u.slice(16) : host(u) + (u.includes("/records/") ? " " + u.split("/").pop() : ""))} ↗</a>`; }).join(" · ")}${
     d.based_on.map(u => ` · based on <a href="${esc(u)}" target="_blank">${esc(host(u))} ↗</a>`).join("")}</div>` : "";
   const dists = (d.distributions || []).length > 1 ? `<div class="lbl">Distributions</div><div class="vars">${
     d.distributions.map(x => `<a href="${esc(x.url)}" target="_blank">${esc(x.title || x.format || host(x.url))} ↗</a>`).join(" · ")}</div>` : "";
@@ -192,7 +195,7 @@ function card(d, i) {
     <div class="desc">${esc(d.description) || "<i>No description</i>"}</div>
     <div class="tags">${d.keywords.map(tag).join("")}</div>
     ${d.conforms ? "" : `<div class="flag">Below agreed minimum: ${esc(d.conformance_issues.join("; "))}</div>`}
-    ${vars}${svcInfo}${dists}${termsHtml}${rel}
+    ${vars}${svcInfo}${dists}${termsHtml}${rel}${combineBlock(d, i)}
     ${odrl(d)}
     <div class="rep"><span class="src">View as:</span>
       <button class="link" data-rep="dcat" data-i="${i}" title="The record as the partner published it; CDIF and CodeMeta are generated from it">DCAT-AP · source record</button>
@@ -204,6 +207,17 @@ function card(d, i) {
       ${e.duties.length ? `<ul>${e.duties.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${link ? `<div style="margin-top:6px"><a href="${esc(link)}" target="_blank">${linkText} ↗</a></div>` : ""}
     </div></div>`;
+}
+
+function combineBlock(d, i) {
+  if (!(d.joins || []).length) return "";
+  return `<div class="lbl">Combine across organisations</div><div class="combine">${d.joins.map((j, n) => {
+    const k = j.keys[0];
+    return `<div>Shares <code title="${esc(k.property)}">${esc(k.label)}</code> with <b>${esc(j.title)}</b>
+      <span class="src">(${esc(j.publisher)})</span>
+      <button class="link" data-join="${i}" data-n="${n}">Combine on ${esc(k.label.replace("dwc:", ""))} →</button></div>`;
+  }).join("")}<div class="src">Found from the metadata alone: the partners linked the records (<code>dct:relation</code>)
+    and both declare a variable with the same Darwin Core identifier.</div></div>`;
 }
 
 async function run(ev) {
@@ -240,19 +254,61 @@ async function show(kind, d) {
   document.getElementById("vtitle").textContent = `${{ dcat: "DCAT-AP", cdif: "CDIF", codemeta: "CodeMeta", json: "API record" }[kind]} — ${d.title}`;
   document.getElementById("vsub").textContent = sub;
   document.getElementById("vraw").href = api;
+  document.getElementById("vbody").hidden = false; document.getElementById("vhtml").hidden = true;
   document.getElementById("vbody").textContent = "loading…";
   dlg.showModal();
   const res = await fetch(api);
   document.getElementById("vbody").textContent = res.ok ? JSON.stringify(await res.json(), null, 2)
     : "Not in the harvested index — switch back to the harvested index to view representations.";
 }
+// ---- combine two partners' datasets on a shared identifier ----
+function table(cols, rows, max = 1e9) {
+  const cell = v => v == null ? `<td class="null">–</td>` : `<td>${esc(v)}</td>`;
+  return `<div class="tablewrap"><table class="data"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.slice(0, max).map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+async function combineView(d, j) {
+  const k = j.keys[0];
+  const p = new URLSearchParams({ a: d.id, b: j.id, key: k.label, purpose: F("purpose").value, spatial: F("spatial").value, action: F("action").value });
+  const api = "/api/combine?" + p;
+  document.getElementById("vtitle").textContent = `Combine on ${k.label}`;
+  document.getElementById("vsub").textContent = `${d.publisher} × ${j.publisher} — each partner's own file, fetched and joined now; nothing is stored by the catalogue`;
+  document.getElementById("vraw").href = api;
+  const box = document.getElementById("vhtml");
+  document.getElementById("vbody").hidden = true; box.hidden = false;
+  box.innerHTML = `<p class="src">Checking both offers and fetching…</p>`;
+  dlg.showModal();
+  const res = await fetch(api), r = await res.json();
+  if (!res.ok) { box.innerHTML = `<p class="bad">${esc(r.detail)}</p>`; return; }
+  const side = s => `<div class="side"><div class="lbl">${esc(s.publisher)}</div><b>${esc(s.title)}</b>
+    <div class="verdict ${s.evaluation.status}" style="margin-top:6px"><b>${LABEL[s.evaluation.status]}</b>${esc(s.evaluation.reason)}</div>
+    ${s.rows != null ? `<div class="src">${s.rows} rows · ${s.keys} distinct ${esc(r.key.label)} · <a href="${esc(s.url)}" target="_blank">source file ↗</a></div>` : ""}</div>`;
+  const req = [r.request.purpose && `purpose ${r.request.purpose}`, r.request.spatial && `used in ${r.request.spatial}`, `action ${r.request.action}`].filter(Boolean).join(", ");
+  let html = `<div class="sides">${side(r.a)}<div class="joinsym">⋈<div class="src">${esc(r.key.label)}</div></div>${side(r.b)}</div>
+    <p class="src">Your request: ${esc(req)} — change it in the search bar and combine again.</p>`;
+  if (!r.allowed) { box.innerHTML = html + `<div class="verdict not_permitted"><b>Not combined</b>${esc(r.refused)}</div>`; return; }
+  const c = r.coverage, short = x => x.split(":").pop();
+  html += `<div class="verdict allowed_with_duties"><b>Combined — duties from both offers</b><ul>${
+      r.duties.map(x => `<li>${esc(x.duty)}: ${esc(x.publisher)}</li>`).join("") || "<li>none</li>"}</ul></div>
+    <div class="lbl">Coverage</div><div class="vars">${c.both.length} ${esc(r.key.label)} in both${
+      c.only_a.length ? ` · only in ${esc(r.a.publisher)}: ${c.only_a.map(short).map(esc).join(", ")}` : ""}${
+      c.only_b.length ? ` · only in ${esc(r.b.publisher)}: ${c.only_b.map(short).map(esc).join(", ")}` : ""}</div>
+    <div class="lbl">One row per ${esc(r.key.label)}</div>${table(r.summary.columns, r.summary.rows)}
+    <details class="raw"><summary>All ${r.joined.rows.length} joined rows</summary>${table(r.joined.columns, r.joined.rows)}</details>
+    <details class="raw"><summary>SQL run by the catalogue (DuckDB)</summary><pre>${esc(r.sql.summary)}\n\n${esc(r.sql.joined)}</pre></details>
+    <p class="src"><a href="${esc(api + "&format=csv")}">download joined rows (CSV)</a> · <a href="${esc(api)}" target="_blank">API response (JSON)</a></p>`;
+  box.innerHTML = html;
+}
+
 document.getElementById("vclose").onclick = () => dlg.close();
-document.getElementById("vcopy").onclick = () => navigator.clipboard.writeText(document.getElementById("vbody").textContent);
+document.getElementById("vcopy").onclick = () => navigator.clipboard.writeText(
+  document.getElementById("vhtml").hidden ? document.getElementById("vbody").textContent : document.getElementById("vraw").href);
 
 document.addEventListener("click", ev => {
   const t = ev.target;
   if (t.dataset.kw) { F("q").value = t.dataset.kw; F("dataset").value = ""; F("source").value = ""; run(); scrollTo({ top: 0, behavior: "smooth" }); }
   if (t.dataset.rep) show(t.dataset.rep, LAST[+t.dataset.i]);
+  if (t.dataset.join) { const d = LAST[+t.dataset.join]; combineView(d, d.joins[+t.dataset.n]); }
   if (t.dataset.clear) { F(t.dataset.clear).value = ""; run(); }
   if (t.dataset.remove) fetch(`/api/sources/${t.dataset.remove}`, { method: "DELETE" }).then(() => { loadSources(); run(); });
 });

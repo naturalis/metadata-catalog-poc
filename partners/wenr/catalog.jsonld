@@ -1,0 +1,194 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "schema:unitCode": {
+      "@type": "@id"
+    },
+    "schema:codeRepository": {
+      "@type": "@id"
+    },
+    "dct:relation": {
+      "@type": "@id"
+    },
+    "schema:isBasedOn": {
+      "@type": "@id"
+    },
+    "dcat:resource": {
+      "@container": "@set"
+    },
+    "schema:propertyID": {
+      "@type": "@id"
+    },
+    "dcat:dataset": {
+      "@container": "@set"
+    },
+    "dcat:theme": {
+      "@type": "@id"
+    },
+    "dct:spatial": {
+      "@type": "@id"
+    },
+    "dct:license": {
+      "@type": "@id"
+    },
+    "dcat:landingPage": {
+      "@type": "@id"
+    },
+    "dcat:downloadURL": {
+      "@type": "@id"
+    },
+    "dcat:accessURL": {
+      "@type": "@id"
+    },
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "odrl:action": {
+      "@type": "@id"
+    },
+    "odrl:leftOperand": {
+      "@type": "@id"
+    },
+    "odrl:operator": {
+      "@type": "@id"
+    },
+    "dct:modified": {
+      "@type": "xsd:date"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:date"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:date"
+    }
+  },
+  "@id": "https://partners.example/wenr/catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": "Wageningen Environmental Research data catalogue (mock)",
+  "dct:publisher": {
+    "@id": "https://partners.example/wenr",
+    "@type": "foaf:Agent",
+    "foaf:name": "Wageningen Environmental Research (WENR)"
+  },
+  "dcat:dataset": [
+    {
+      "@id": "https://partners.example/wenr/dataset/sinderhoeve-ghg-flux",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "sinderhoeve-ghg-flux",
+      "dct:title": "Sinderhoeve ditches — CH4 and N2O chamber fluxes (synthetic demo)",
+      "dct:description": "SYNTHETIC DEMO DATA — no measurements have been taken yet. Methane and nitrous oxide fluxes from floating chambers and surface water temperature in the experimental ditches at the Sinderhoeve station (Renkum), control vs nutrient-enriched ditches. One row per sampling event; the eventID is shared with Naturalis' eDNA occurrences from the same ditches.",
+      "dcat:keyword": [
+        "greenhouse gas",
+        "methane",
+        "nitrous oxide",
+        "Sinderhoeve",
+        "FTO Duurzaamheid",
+        "synthetic demo"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+      ],
+      "dct:spatial": "http://publications.europa.eu/resource/authority/country/NLD",
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-05-12",
+        "dcat:endDate": "2026-05-12"
+      },
+      "dct:modified": "2026-12-08",
+      "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dct:relation": [
+        "https://partners.example/naturalis/dataset/sinderhoeve-edna"
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "CSV (synthetic)",
+          "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:downloadURL": "files/sinderhoeve-ghg-flux.csv"
+        }
+      ],
+      "schema:variableMeasured": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "eventID",
+          "schema:description": "Sampling event identifier, minted by the SWR-WENR field station",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/eventID"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "eventDate",
+          "schema:description": "Date of measurement",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/eventDate"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "locationID",
+          "schema:description": "Ditch identifier at Sinderhoeve",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/locationID"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "treatment",
+          "schema:description": "Ditch treatment: control or nutrient-enriched"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "water_temp_c",
+          "schema:description": "Surface water temperature at 10 cm depth",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
+          "schema:propertyID": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "ch4_flux_mg_m2_d",
+          "schema:description": "Methane flux from water to air, floating chamber (no exact public term yet: Vocabulary Hub candidate)",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-M2-DAY"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "n2o_flux_ug_m2_d",
+          "schema:description": "Nitrous oxide flux from water to air, floating chamber (no exact public term yet: Vocabulary Hub candidate)",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-M2-DAY"
+        }
+      ],
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/wenr/policy/sinderhoeve-ghg-flux",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://partners.example/wenr"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use",
+            "odrl:constraint": [
+              {
+                "odrl:leftOperand": "odrl:spatial",
+                "odrl:operator": "odrl:isAnyOf",
+                "odrl:rightOperand": [
+                  "NL",
+                  "EU"
+                ]
+              }
+            ],
+            "odrl:duty": [
+              {
+                "odrl:action": "odrl:attribute"
+              }
+            ]
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://partners.example/wenr"
+      }
+    }
+  ]
+}

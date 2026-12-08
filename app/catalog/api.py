@@ -1,16 +1,20 @@
 """DigiLab catalogue API: search with policy evaluation, DCAT/CDIF representations, catalogue registration."""
+import csv
+import io
 import json
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 import duckdb
+import requests
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import harvest as harvester
+from .combine import candidates, combine
 from .common import (DATA_DIR, PARTNER_PUBLIC_BASE, extract_datasets, fetch_graph, load_registered, load_sources, matches,
                      save_registered, source_id_for, to_internal, to_public, vocab)
 from .policy import evaluate
@@ -81,8 +85,10 @@ def search(q: str = "", purpose: str = "", spatial: str = "", action: str = "use
     if only_conformant:
         rows = [r for r in rows if r["conforms"]]
     request = {"action": action, "purpose": purpose, "spatial": spatial}
+    linkable = _index_rows(asset_type="dataset") if any(r.get("related") for r in rows) else []
     for r in rows:
         r["evaluation"] = evaluate(r["policy"], request)
+        r["joins"] = candidates(r, linkable) if r.get("related") and r["asset_type"] == "dataset" else []
         for k in ("dcat", "cdif", "codemeta"):
             r.pop(k, None)  # available via the representation endpoints
     return {"mode": mode, "request": request, "count": len(rows), "unavailable_sources": errors,
@@ -120,6 +126,31 @@ def dataset_codemeta(id: str):
     if "codemeta" not in row:
         raise HTTPException(404, "CodeMeta is generated for software; use /api/dataset/cdif for datasets")
     return JSONResponse(row["codemeta"], media_type=LD)
+
+
+@app.get("/api/combine", tags=["dataset"])
+def combine_datasets(a: str = Query(..., description="dataset IRI"), b: str = Query(..., description="dataset IRI"),
+                     key: str = Query("", description="join property, e.g. dwc:eventID (default: first shared)"),
+                     purpose: str = "", spatial: str = "", action: str = "use",
+                     format: str = Query("json", pattern="^(json|csv)$")):
+    """Join two partners' datasets on an identifier both declare (e.g. dwc:eventID), after checking both ODRL offers.
+
+    Each partner's own download is fetched at request time; the catalogue stores nothing. format=csv returns the
+    row-level join."""
+    try:
+        res = combine(_one(a), _one(b), {"action": action, "purpose": purpose, "spatial": spatial}, key or None)
+    except (requests.RequestException, ValueError, duckdb.Error) as e:
+        raise HTTPException(502, f"could not combine: {e}")
+    if format == "csv":
+        if not res["allowed"]:
+            raise HTTPException(403, res["refused"])
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(res["joined"]["columns"])
+        w.writerows(res["joined"]["rows"])
+        return Response(buf.getvalue(), media_type="text/csv",
+                        headers={"Content-Disposition": "attachment; filename=combined.csv"})
+    return res
 
 
 @app.get("/api/sources", tags=["catalogues"])

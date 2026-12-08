@@ -189,6 +189,165 @@
       "dct:publisher": {
         "@id": "https://partners.example/naturalis"
       }
+    },
+    {
+      "@id": "https://partners.example/naturalis/dataset/sinderhoeve-edna",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "sinderhoeve-edna",
+      "dct:title": "Sinderhoeve ditches — aquatic eDNA metabarcoding, 12S (eDentity, synthetic demo)",
+      "dct:description": "SYNTHETIC DEMO DATA — no samples have been collected yet. Vertebrate detections (fish, amphibians, birds) from 12S rRNA eDNA metabarcoding of water samples taken in the experimental ditches at the SWR-WENR Sinderhoeve station (Renkum). Darwin Core occurrences, one row per taxon per sampling event; the eventID is minted by the field station and shared with Wageningen Environmental Research's greenhouse gas flux measurements.",
+      "dcat:keyword": [
+        "eDNA",
+        "metabarcoding",
+        "biodiversity",
+        "Darwin Core",
+        "Sinderhoeve",
+        "FTO Duurzaamheid",
+        "synthetic demo"
+      ],
+      "dcat:theme": [
+        "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+      ],
+      "dct:spatial": "http://publications.europa.eu/resource/authority/country/NLD",
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-05-12",
+        "dcat:endDate": "2026-05-12"
+      },
+      "dct:modified": "2026-12-08",
+      "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dct:relation": [
+        "https://partners.example/wenr/dataset/sinderhoeve-ghg-flux"
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dct:title": "CSV (synthetic)",
+          "dct:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:downloadURL": "files/sinderhoeve-edna.csv"
+        }
+      ],
+      "schema:variableMeasured": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "occurrenceID",
+          "schema:description": "Identifier of the taxon detection record",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/occurrenceID"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "eventID",
+          "schema:description": "Sampling event identifier, minted by the SWR-WENR field station",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/eventID"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "eventDate",
+          "schema:description": "Date of water sampling",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/eventDate"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "locationID",
+          "schema:description": "Ditch identifier at Sinderhoeve",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/locationID"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "decimalLatitude",
+          "schema:description": "Latitude (WGS84), approximate station position",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/decimalLatitude"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "decimalLongitude",
+          "schema:description": "Longitude (WGS84), approximate station position",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/decimalLongitude"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "basisOfRecord",
+          "schema:description": "Always MaterialSample for DNA-derived occurrences",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/basisOfRecord"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "scientificName",
+          "schema:description": "Taxon assigned to the ASV sequence",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/scientificName"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "taxonRank",
+          "schema:description": "Rank of the assigned taxon",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/taxonRank"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "organismQuantity",
+          "schema:description": "Quality-filtered DNA sequence reads assigned to the taxon",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NUM",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/organismQuantity"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "organismQuantityType",
+          "schema:description": "Always 'DNA sequence reads'",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/organismQuantityType"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "sampleSizeValue",
+          "schema:description": "Total DNA sequence reads in the sample",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NUM",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/sampleSizeValue"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "sampleSizeUnit",
+          "schema:description": "Always 'DNA sequence reads'",
+          "schema:propertyID": "http://rs.tdwg.org/dwc/terms/sampleSizeUnit"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "target_gene",
+          "schema:description": "Targeted marker gene (12S rRNA)",
+          "schema:propertyID": "https://w3id.org/mixs/0000044"
+        }
+      ],
+      "odrl:hasPolicy": {
+        "@id": "https://partners.example/naturalis/policy/sinderhoeve-edna",
+        "@type": "odrl:Offer",
+        "odrl:assigner": {
+          "@id": "https://partners.example/naturalis"
+        },
+        "odrl:permission": [
+          {
+            "odrl:action": "odrl:use",
+            "odrl:constraint": [
+              {
+                "odrl:leftOperand": "odrl:spatial",
+                "odrl:operator": "odrl:isAnyOf",
+                "odrl:rightOperand": [
+                  "NL",
+                  "EU"
+                ]
+              }
+            ],
+            "odrl:duty": [
+              {
+                "odrl:action": "odrl:attribute"
+              }
+            ]
+          }
+        ]
+      },
+      "dct:publisher": {
+        "@id": "https://partners.example/naturalis"
+      }
     }
   ],
   "dcat:resource": [

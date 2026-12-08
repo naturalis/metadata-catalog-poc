@@ -107,3 +107,18 @@ aside.assets li { padding:5px 0; border-top:1px solid var(--line); }
 aside.assets li:first-child { border-top:0; }
 aside.assets li span, aside.assets .later { color:var(--muted); font-size:12px; }
 aside.assets code { font-size:11px; }
+
+/* combine two partners' datasets on a shared identifier */
+.combine { font-size:13px; background:#eef4fa; border-radius:6px; padding:8px 10px; }
+.combine > div + div { margin-top:4px; }
+.combine button.link { margin-left:6px; font-weight:600; }
+#vhtml { padding:14px 16px 18px; max-height:75vh; overflow:auto; font-size:13px; }
+#vhtml .sides { display:grid; grid-template-columns:1fr 60px 1fr; gap:10px; align-items:start; }
+#vhtml .side { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+#vhtml .side .lbl { margin-top:0; }
+#vhtml .joinsym { text-align:center; font-size:26px; color:var(--accent); padding-top:24px; }
+#vhtml > .verdict { margin-top:8px; }
+.tablewrap { overflow:auto; max-height:360px; border:1px solid var(--line); border-radius:6px; }
+table.data { margin:0; font-size:12px; white-space:nowrap; }
+table.data th { position:sticky; top:0; background:#eef1f5; }
+table.data td.null { color:var(--bad); text-align:center; }
