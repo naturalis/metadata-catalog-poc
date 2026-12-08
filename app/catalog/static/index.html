@@ -21,7 +21,15 @@
     <p>This is a simple demo to showcase that each partner can publish a DCAT-AP catalogue with ODRL access terms. This catalogue harvests them and checks them
        against the agreed minimum.</p>
     <p class="mock"><b>Most partner data is mock.</b> The RIVM records, the EOSC compute service and the BMD SoilGrids
-       collection are real</p>
+       collection are real.</p>
+    Instead of copying everyone’s raw data into one massive, expensive central database, we leave the data where it lives. Think of this as a smart 'index card' system that connects assets. 
+    This lets us answer cross-domain questions like how nitrogen or methane fluxes affect local biodiversity while each institute keeps full ownership, credit, and access control over its own data.
+
+   <b>Core Architectural Concept </b>
+    <br>
+   <p>
+    We are separating dataset discovery from variable-level interoperability using a two-layer metadata pattern. Layer 1 is a lightweight catalog record for cross-institute discovery and access policies. 
+    Layer 2 exposes column-level semantics—mapping local field names to shared ontology URIs, units, and roles so two independent datasets can be joined programmatically if needed.</p>
   </div>
   <aside class="assets" aria-label="Digital asset types">
     <div class="lbl">Digital asset types in this catalogue</div>
