@@ -54,13 +54,16 @@ def _fetch(url, folder, name):
     r = requests.get(to_internal(url), timeout=20, stream=True)
     r.raise_for_status()
     path = os.path.join(folder, name)
-    size = 0
-    with open(path, "wb") as f:
-        for chunk in r.iter_content(65536):
-            size += len(chunk)
-            if size > MAX_BYTES:
-                raise ValueError("download larger than the demo limit (20 MB)")
-            f.write(chunk)
+    size, body = 0, bytearray()
+    for chunk in r.iter_content(65536):
+        size += len(chunk)
+        if size > MAX_BYTES:
+            raise ValueError("download larger than the demo limit (20 MB)")
+        body += chunk
+    # Leading "# ..." lines are notes for people (e.g. "SYNTHETIC DEMO DATA"); keep them out of the table.
+    lines = body.decode("utf-8-sig").splitlines(keepends=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(line for line in lines if not line.startswith("#"))
     return path
 
 

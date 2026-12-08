@@ -5,7 +5,8 @@ partners, and see what you may do with them before contacting anyone.** Metadata
 with the partner. Most partner data is mock; the two software assets are real Naturalis/BGE repositories, the two RIVM
 datasets are real records from datacatalogus.rivm.nl, the compute service is the EOSC EU Node Cloud Container Platform, and
 the SoilGrids collection is real, listed from the BMD project's STAC catalogue (a catalogue of catalogues). The
-Sinderhoeve eDNA (Naturalis) and greenhouse gas flux (WENR) datasets are **synthetic**: no samples have been taken yet;
+Sinderhoeve eDNA (Naturalis) and greenhouse gas flux (WENR) datasets are **synthetic**: no samples have been taken yet
+(files are named `*-SYNTHETIC.csv`, start with a `# SYNTHETIC DEMO DATA` line and carry `eventRemarks` on every row);
 they show how two organisations' data can be combined on a shared Darwin Core `eventID`.
 
 ![Ask → find → connect → retrieve & compute](app/catalog/static/flow.svg)
